@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bé Tập Vẽ &amp; Tô Màu</title>
+  <title>Mango Tập Vẽ &amp; Tô Màu</title>
   <style>
     :root {
       --bg-desk: #FFF8EC;
@@ -389,12 +389,70 @@
       overflow: hidden;
     }
 
+    /* Pre-colored Reference Card in top-left corner */
+    .sample-card {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 6;
+      width: 118px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #FFD8A8;
+      border-radius: 16px;
+      padding: 5px 5px 4px;
+      box-shadow: 0 6px 18px rgba(99, 66, 30, 0.18);
+      cursor: pointer;
+      transition: width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .sample-card:hover {
+      border-color: #FF8C1A;
+      box-shadow: 0 8px 22px rgba(232, 93, 4, 0.22);
+    }
+
+    .sample-card.expanded {
+      width: min(240px, 46%);
+      border-color: #FF8C1A;
+      box-shadow: 0 14px 32px rgba(99, 66, 30, 0.28);
+    }
+
+    .sample-card.hidden {
+      display: none;
+    }
+
+    .sample-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1.5px solid #F0DFC8;
+      display: block;
+    }
+
+    .sample-thumb svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .sample-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: #8A5A00;
+      padding: 3px 3px 0;
+      line-height: 1.1;
+    }
+
     /* Progress badge in coloring mode */
     .progress-pill {
       position: absolute;
       top: 12px;
       right: 12px;
-      z-index: 5;
+      z-index: 6;
       background: rgba(255, 255, 255, 0.92);
       border: 2px solid #FFD43B;
       border-radius: 999px;
@@ -507,7 +565,7 @@
       transform: translateY(-4px) scale(1.1);
     }
 
-    /* Sparkle / Confetti Animations */
+    /* Sparkle Animation */
     .sparkle {
       position: absolute;
       font-size: 22px;
@@ -520,55 +578,67 @@
       100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(120deg); opacity: 0; }
     }
 
-    .confetti-piece {
+    /* Confetti Canvas & Celebrate Banner (inspired by Mango Pop It 3D) */
+    .confetti-canvas {
       position: absolute;
-      top: -20px;
-      width: 14px;
-      height: 14px;
-      border-radius: 4px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      animation: confettiFall var(--dur) linear forwards;
+      z-index: 10;
     }
 
-    @keyframes confettiFall {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateY(105%) rotate(540deg); opacity: 0; }
-    }
-
-    /* Cheer Toast Banner */
-    .cheer-banner {
-      position: fixed;
-      top: 50%;
+    .celebrate-banner {
+      position: absolute;
       left: 50%;
-      transform: translate(-50%, -50%) scale(0.7);
-      background: linear-gradient(135deg, #FFF9DB 0%, #FFE066 100%);
-      border: 5px solid #FF9F1C;
-      border-radius: 32px;
-      padding: 20px 34px;
+      top: 14px;
+      transform: translateX(-50%);
+      z-index: 12;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid #FFD43B;
+      padding: 10px 22px;
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(130, 68, 178, 0.24);
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-      z-index: 50;
-      opacity: 0;
       pointer-events: none;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      width: min(92%, 380px);
+      animation: banner-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .cheer-banner.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+    .celebrate-banner[hidden] {
+      display: none;
     }
 
-    .cheer-banner .big-stars {
-      font-size: 46px;
+    .celebrate-emoji {
+      font-size: 2.1rem;
       line-height: 1.1;
     }
 
-    .cheer-banner .cheer-text {
-      font-size: 28px;
+    .celebrate-title {
+      font-size: 1.25rem;
       font-weight: 900;
       color: #C84B00;
-      margin-top: 4px;
+      margin-top: 2px;
+    }
+
+    .celebrate-subtitle {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    @keyframes banner-pop {
+      0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-18px) scale(0.84);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
     }
 
     /* Simple Kid-Friendly Confirm Modal */
@@ -700,6 +770,18 @@
         width: 44px;
         height: 44px;
       }
+
+      .sample-card {
+        width: 84px;
+        top: 6px;
+        left: 6px;
+        border-radius: 12px;
+        padding: 4px 4px 3px;
+      }
+
+      .sample-caption {
+        font-size: 9px;
+      }
     }
   </style>
 </head>
@@ -707,9 +789,9 @@
   <div class="app">
     <!-- Header -->
     <header class="topbar">
-      <div class="brand" aria-label="Bé Tập Vẽ và Tô Màu">
+      <div class="brand" aria-label="Mango Tập Vẽ và Tô Màu">
         <span>🎨</span>
-        <span class="label">Bé Tập Tô Màu</span>
+        <span class="label">Mango Tập Tô Màu</span>
       </div>
 
       <div class="mode-switch" role="tablist" aria-label="Chọn chế độ">
@@ -728,8 +810,8 @@
         <button class="action-btn clear" id="btn-clear" title="Vẽ lại từ đầu">
           <span>🗑️</span><span class="btn-label">Xóa</span>
         </button>
-        <button class="action-btn cheer" id="btn-cheer" title="Khen bé nào!">
-          <span>⭐</span><span class="btn-label">Khen bé</span>
+        <button class="action-btn cheer" id="btn-cheer" title="Khen Mango nào!">
+          <span>⭐</span><span class="btn-label">Khen Mango</span>
         </button>
         <button class="action-btn save" id="btn-save" title="Lưu tranh về máy">
           <span>📷</span><span class="btn-label">Lưu</span>
@@ -791,10 +873,30 @@
           <svg id="outline-svg" class="paper-layer" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
           <svg id="details-svg" class="paper-layer" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
           <div id="fx-layer" class="paper-layer"></div>
+
+          <!-- Pre-colored mini reference picture -->
+          <button type="button" class="sample-card" id="sample-card" title="Bấm để phóng to / thu nhỏ tranh mẫu" aria-label="Tranh mẫu tô sẵn">
+            <span class="sample-thumb">
+              <svg id="sample-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
+            </span>
+            <span class="sample-caption">
+              <span>Tranh mẫu</span>
+              <span id="sample-zoom-icon">🔍</span>
+            </span>
+          </button>
+
           <div class="progress-pill" id="progress-pill">
             <span>🌟</span>
             <span id="progress-text">0 / 0</span>
           </div>
+        </div>
+
+        <!-- Physics Confetti Canvas & Celebrate Banner (inspired by Mango Pop It 3D) -->
+        <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+        <div class="celebrate-banner" id="celebrate-banner" role="status" aria-live="polite" hidden>
+          <div class="celebrate-emoji" id="celebrate-emoji">🎉</div>
+          <div class="celebrate-title" id="celebrate-title">Tuyệt vời Mango!</div>
+          <div class="celebrate-subtitle" id="celebrate-subtitle">Họa sĩ nhí Mango vẽ đẹp quá!</div>
         </div>
       </section>
     </main>
@@ -806,17 +908,11 @@
     </footer>
   </div>
 
-  <!-- Cheer Banner -->
-  <div class="cheer-banner" id="cheer-banner" role="status" aria-live="polite">
-    <div class="big-stars">🌟🎉🌟</div>
-    <div class="cheer-text" id="cheer-text">Bé giỏi quá!</div>
-  </div>
-
   <!-- Clear Confirm Modal -->
   <div class="modal-backdrop" id="clear-modal" role="dialog" aria-modal="true" aria-labelledby="clear-modal-title">
     <div class="modal-card">
       <div class="modal-icon">🧹</div>
-      <h2 class="modal-title" id="clear-modal-title">Bé muốn xóa hết để vẽ lại không?</h2>
+      <h2 class="modal-title" id="clear-modal-title">Mango muốn xóa hết để vẽ lại không?</h2>
       <div class="modal-actions">
         <button class="modal-btn no" id="modal-cancel">❌ Không</button>
         <button class="modal-btn yes" id="modal-confirm">✅ Xóa nhé</button>
@@ -829,64 +925,420 @@
       'use strict';
 
       /* ========================
-       * 1. SOUND ENGINE (Web Audio API)
+       * 1. SOUND ENGINE (Web Audio API + HoaiMyNeural MP3, inspired by Mango Pop It 3D)
        * ======================== */
-      let audioCtx = null;
-      let soundEnabled = true;
+      class SoundEngine {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
+          this.speakTimer = null;
+          this.voiceBuffers = {};
+          this.voicePromises = {};
+          this.currentVoiceSource = null;
+          this.voiceUrls = {
+            halfway: './audio/halfway.mp3',
+            complete: './audio/complete.mp3',
+            cheer: './audio/cheer.mp3',
+            saved: './audio/saved.mp3',
+          };
+        }
 
-      function ensureAudio() {
-        if (!soundEnabled) return null;
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            audioCtx = new AudioContextClass();
+        ensureContext() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          this.preloadVoices();
+          return this.ctx;
+        }
+
+        preloadVoices() {
+          if (!this.ctx) return;
+          Object.keys(this.voiceUrls).forEach((key) => {
+            if (this.voiceBuffers[key] || this.voicePromises[key]) return;
+            this.voicePromises[key] = fetch(this.voiceUrls[key])
+              .then((res) => (res.ok ? res.arrayBuffer() : null))
+              .then((buf) => (buf && this.ctx ? this.ctx.decodeAudioData(buf) : null))
+              .then((decoded) => {
+                if (decoded) {
+                  this.voiceBuffers[key] = decoded;
+                }
+                return decoded;
+              })
+              .catch(() => null);
+          });
+        }
+
+        setEnabled(value) {
+          this.enabled = value;
+          if (!value) {
+            this.stopSpeech();
           }
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
+
+        stopSpeech() {
+          clearTimeout(this.speakTimer);
+          if (this.currentVoiceSource) {
+            try {
+              this.currentVoiceSource.stop();
+            } catch {
+              // ignore
+            }
+            this.currentVoiceSource = null;
+          }
         }
-        return audioCtx;
+
+        playVoiceClip(key, { delayMs = 0 } = {}) {
+          if (!this.enabled) return;
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          clearTimeout(this.speakTimer);
+          const start = async () => {
+            if (!this.enabled) return;
+            try {
+              let buffer = this.voiceBuffers[key];
+              if (!buffer && this.voicePromises[key]) {
+                buffer = await this.voicePromises[key];
+              }
+              if (!buffer || !this.enabled || !this.ctx) return;
+
+              if (this.currentVoiceSource) {
+                try {
+                  this.currentVoiceSource.stop();
+                } catch {
+                  // ignore
+                }
+              }
+
+              const source = this.ctx.createBufferSource();
+              const gain = this.ctx.createGain();
+              source.buffer = buffer;
+              gain.gain.value = 1.05;
+              source.connect(gain);
+              gain.connect(this.ctx.destination);
+              source.onended = () => {
+                if (this.currentVoiceSource === source) {
+                  this.currentVoiceSource = null;
+                }
+              };
+              this.currentVoiceSource = source;
+              source.start(0);
+            } catch {
+              // Bỏ qua nếu không giải mã được MP3
+            }
+          };
+
+          if (delayMs > 0) {
+            this.speakTimer = setTimeout(start, delayMs);
+          } else {
+            start();
+          }
+        }
+
+        playPop(pitchOffset = 0) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const startFreq = 480 + pitchOffset * 24 + (Math.random() - 0.5) * 40;
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(140, now + 0.085);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.24, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+
+          // Subtle crisp click
+          const clickOsc = ctx.createOscillator();
+          const clickGain = ctx.createGain();
+          clickOsc.type = 'triangle';
+          clickOsc.frequency.setValueAtTime(1100, now);
+          clickOsc.frequency.exponentialRampToValueAtTime(320, now + 0.025);
+          clickGain.gain.setValueAtTime(0.07, now);
+          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+          clickOsc.connect(clickGain);
+          clickGain.connect(ctx.destination);
+          clickOsc.start(now);
+          clickOsc.stop(now + 0.03);
+        }
+
+        playFill(pitchOffset = 0) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const base = 340 + Math.min(pitchOffset, 12) * 18;
+          osc.frequency.setValueAtTime(base, now);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.85, now + 0.11);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        playStamp() {
+          this.playNotes([587.33, 880], 0.07, 0.2);
+        }
+
+        playUndo() {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.11);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.16, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        }
+
+        playNotes(notes, step = 0.11, duration = 0.28) {
+          const ctx = this.ensureContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          notes.forEach((freq, idx) => {
+            const t = now + idx * step;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + duration + 0.02);
+          });
+        }
+
+        playSaved() {
+          this.playNotes([523.25, 783.99], 0.11, 0.26);
+          this.playVoiceClip('saved', { delayMs: 220 });
+        }
+
+        playHalfway() {
+          this.playNotes([523.25, 659.25, 783.99, 1046.5], 0.11, 0.34);
+          this.playVoiceClip('halfway', { delayMs: 360 });
+        }
+
+        playCheer() {
+          this.playNotes([523.25, 659.25, 783.99, 1046.5], 0.11, 0.34);
+          this.playVoiceClip('cheer', { delayMs: 360 });
+        }
+
+        playComplete() {
+          this.playNotes([523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5, 1318.5], 0.1, 0.36);
+          this.playVoiceClip('complete', { delayMs: 620 });
+        }
       }
 
-      function playTone(freq, duration = 0.12, type = 'sine', volume = 0.16, delay = 0) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const now = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      }
+      const sound = new SoundEngine();
 
-      const SFX = {
-        pop() {
-          playTone(520, 0.09, 'sine', 0.14);
-          playTone(720, 0.08, 'triangle', 0.1, 0.03);
-        },
-        fill() {
-          playTone(440, 0.09, 'sine', 0.14);
-          playTone(660, 0.14, 'triangle', 0.15, 0.04);
-        },
-        stamp() {
-          playTone(587, 0.08, 'triangle', 0.15);
-          playTone(880, 0.14, 'sine', 0.14, 0.05);
-        },
-        undo() {
-          playTone(420, 0.08, 'sine', 0.12);
-          playTone(320, 0.11, 'sine', 0.1, 0.04);
-        },
-        cheer() {
-          const notes = [523.25, 659.25, 783.99, 1046.5];
-          notes.forEach((n, i) => playTone(n, 0.22, 'triangle', 0.18, i * 0.09));
-        },
-      };
+      /* ========================
+       * 1B. PHYSICS CONFETTI CELEBRATOR (inspired by Mango Pop It 3D)
+       * ======================== */
+      const CONFETTI_COLORS = [
+        '#ff6fa5',
+        '#ff9f5a',
+        '#ffd44c',
+        '#57d996',
+        '#5ab3ff',
+        '#a678ff',
+        '#ff85d0',
+        '#ffffff',
+      ];
+
+      class Celebrator {
+        constructor(canvas, bannerEl, emojiEl, titleEl, subtitleEl) {
+          this.canvas = canvas;
+          this.ctx = canvas.getContext('2d');
+          this.bannerEl = bannerEl;
+          this.emojiEl = emojiEl;
+          this.titleEl = titleEl;
+          this.subtitleEl = subtitleEl;
+
+          this.particles = [];
+          this.running = false;
+          this.rafId = null;
+          this.bannerTimer = null;
+          this.lastTime = 0;
+          this.width = 600;
+          this.height = 400;
+        }
+
+        prefersReducedMotion() {
+          return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        resize() {
+          const parent = this.canvas.parentElement;
+          if (!parent) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const width = Math.max(1, parent.clientWidth);
+          const height = Math.max(1, parent.clientHeight);
+          this.canvas.width = Math.round(width * dpr);
+          this.canvas.height = Math.round(height * dpr);
+          this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          this.width = width;
+          this.height = height;
+        }
+
+        show({ emoji = '🎉', title = 'Tuyệt vời Mango!', subtitle = '', count = 150, durationMs = 3800 } = {}) {
+          this.emojiEl.textContent = emoji;
+          this.titleEl.textContent = title;
+          this.subtitleEl.textContent = subtitle;
+
+          // Restart CSS pop animation cleanly
+          this.bannerEl.hidden = true;
+          void this.bannerEl.offsetWidth;
+          this.bannerEl.hidden = false;
+
+          clearTimeout(this.bannerTimer);
+          this.bannerTimer = setTimeout(() => {
+            this.bannerEl.hidden = true;
+          }, durationMs);
+
+          if (this.prefersReducedMotion()) {
+            return;
+          }
+
+          this.launchConfetti(count);
+        }
+
+        hide() {
+          clearTimeout(this.bannerTimer);
+          this.bannerEl.hidden = true;
+          this.particles = [];
+          this.running = false;
+          if (this.rafId) {
+            cancelAnimationFrame(this.rafId);
+            this.rafId = null;
+          }
+          this.resize();
+          this.ctx.clearRect(0, 0, this.width || 0, this.height || 0);
+        }
+
+        launchConfetti(count) {
+          this.resize();
+          const w = this.width || 600;
+          const h = this.height || 400;
+
+          for (let i = 0; i < count; i++) {
+            const spreadX = (Math.random() - 0.5) * w * 0.72;
+            const fromLeft = i % 2 === 0;
+            const startX = w * 0.5 + spreadX * 0.55 + (fromLeft ? -w * 0.08 : w * 0.08);
+            const startY = h + 10 + Math.random() * 24;
+            const speedY = -(360 + Math.random() * 340);
+            const speedX = (Math.random() - 0.5) * 320;
+            const size = 6 + Math.random() * 8;
+            const shapes = ['rect', 'circle', 'strip'];
+
+            this.particles.push({
+              x: startX,
+              y: startY,
+              vx: speedX,
+              vy: speedY,
+              size,
+              color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+              shape: shapes[Math.floor(Math.random() * shapes.length)],
+              rotation: Math.random() * Math.PI * 2,
+              rotSpeed: (Math.random() - 0.5) * 12,
+              life: 0,
+              maxLife: 2.3 + Math.random() * 0.7,
+              wobble: Math.random() * Math.PI * 2,
+            });
+          }
+
+          if (!this.running) {
+            this.running = true;
+            this.lastTime = performance.now();
+            this.rafId = requestAnimationFrame((now) => this.tick(now));
+          }
+        }
+
+        tick(now) {
+          if (!this.running) return;
+          const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+          this.lastTime = now;
+
+          const w = this.width || 600;
+          const h = this.height || 400;
+          this.ctx.clearRect(0, 0, w, h);
+
+          const alive = [];
+          for (let i = 0; i < this.particles.length; i++) {
+            const p = this.particles[i];
+            p.life += dt;
+            if (p.life >= p.maxLife) continue;
+
+            p.vy += 430 * dt;
+            p.vx *= 0.992;
+            p.wobble += dt * 6;
+            p.x += (p.vx + Math.sin(p.wobble) * 28) * dt;
+            p.y += p.vy * dt;
+            p.rotation += p.rotSpeed * dt;
+
+            const fade = p.life > p.maxLife * 0.72
+              ? Math.max(0, 1 - (p.life - p.maxLife * 0.72) / (p.maxLife * 0.28))
+              : 1;
+
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate(p.rotation);
+            this.ctx.globalAlpha = fade;
+            this.ctx.fillStyle = p.color;
+
+            if (p.shape === 'circle') {
+              this.ctx.beginPath();
+              this.ctx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+              this.ctx.fill();
+            } else if (p.shape === 'strip') {
+              this.ctx.fillRect(-p.size * 0.75, -p.size * 0.22, p.size * 1.5, p.size * 0.44);
+            } else {
+              this.ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+            }
+
+            this.ctx.restore();
+            alive.push(p);
+          }
+
+          this.particles = alive;
+          if (this.particles.length > 0) {
+            this.rafId = requestAnimationFrame((t) => this.tick(t));
+          } else {
+            this.running = false;
+            this.rafId = null;
+            this.ctx.clearRect(0, 0, w, h);
+          }
+        }
+      }
 
       /* ========================
        * 2. PALETTE & STICKERS
@@ -917,22 +1369,31 @@
         { id: 'paw', icon: '🐾', name: 'Dấu chân' },
       ];
 
-      const CHEER_MESSAGES = [
-        'Bé giỏi quá!',
-        'Tranh đẹp tuyệt vời!',
-        'Hoan hô họa sĩ nhí!',
-        'Tuyệt vời ông mặt trời!',
-        'Bé tô màu khéo quá!',
-      ];
-
       /* ========================
-       * 3. COLORING TEMPLATES (800 x 600)
+       * 3. COLORING TEMPLATES (800 x 600) + PRE-COLORED SAMPLES
        * ======================== */
       const TEMPLATES = [
         {
           id: 'cat',
           name: 'Mèo con',
           emoji: '🐱',
+          sampleBg: '#FFF8E1',
+          sampleFills: {
+            tail: '#FF8C1A',
+            body: '#FF8C1A',
+            belly: '#FFD43B',
+            paw_l: '#FFD43B',
+            paw_r: '#FFD43B',
+            ear_l: '#FF8C1A',
+            ear_l_in: '#FF6B9D',
+            ear_r: '#FF8C1A',
+            ear_r_in: '#FF6B9D',
+            head: '#FF8C1A',
+            nose: '#FF6B9D',
+            bow_l: '#FF4757',
+            bow_r: '#FF4757',
+            bow_c: '#FFD43B',
+          },
           regions: [
             { id: 'tail', tag: 'path', d: 'M515,435 C615,435 660,350 615,295 C590,265 555,290 572,320 C590,350 565,392 505,395 Z' },
             { id: 'body', tag: 'path', d: 'M280,480 C275,355 320,305 400,305 C480,305 525,355 520,480 C518,522 465,535 400,535 C335,535 282,522 280,480 Z' },
@@ -962,6 +1423,23 @@
           id: 'butterfly',
           name: 'Bướm xinh',
           emoji: '🦋',
+          sampleBg: '#EBF8FF',
+          sampleFills: {
+            wing_tl: '#A55EEA',
+            wing_tr: '#A55EEA',
+            wing_bl: '#FF6B9D',
+            wing_br: '#FF6B9D',
+            dot_tl: '#FFD43B',
+            dot_tr: '#FFD43B',
+            dot_bl: '#1ABC9C',
+            dot_br: '#1ABC9C',
+            body_1: '#FF8C1A',
+            body_2: '#FFD43B',
+            body_3: '#FF8C1A',
+            head: '#FFD43B',
+            ant_l: '#FF4757',
+            ant_r: '#FF4757',
+          },
           regions: [
             { id: 'wing_tl', tag: 'path', d: 'M382,275 C320,105 135,70 115,205 C100,305 225,345 378,318 Z' },
             { id: 'wing_tr', tag: 'path', d: 'M418,275 C480,105 665,70 685,205 C700,305 575,345 422,318 Z' },
@@ -989,6 +1467,21 @@
           id: 'car',
           name: 'Ô tô',
           emoji: '🚗',
+          sampleBg: '#3798FF',
+          sampleFills: {
+            road: '#2F3542',
+            sun: '#FFD43B',
+            cloud: '#FFFFFF',
+            roof: '#FF8C1A',
+            win_l: '#1ABC9C',
+            win_r: '#1ABC9C',
+            body: '#FF4757',
+            headlight: '#FFD43B',
+            tire_l: '#2F3542',
+            hub_l: '#FFD43B',
+            tire_r: '#2F3542',
+            hub_r: '#FFD43B',
+          },
           regions: [
             { id: 'road', tag: 'rect', x: 0, y: 472, width: 800, height: 128 },
             { id: 'sun', tag: 'circle', cx: 115, cy: 105, r: 52 },
@@ -1013,6 +1506,19 @@
           id: 'house',
           name: 'Ngôi nhà',
           emoji: '🏠',
+          sampleBg: '#3798FF',
+          sampleFills: {
+            grass: '#2ED573',
+            sun: '#FFD43B',
+            cloud: '#FFFFFF',
+            chimney: '#A0643C',
+            wall: '#FFD43B',
+            roof: '#FF4757',
+            door: '#A0643C',
+            window: '#1ABC9C',
+            trunk: '#A0643C',
+            leaves: '#2ED573',
+          },
           regions: [
             { id: 'grass', tag: 'path', d: 'M0,475 Q400,435 800,475 L800,600 L0,600 Z' },
             { id: 'sun', tag: 'circle', cx: 112, cy: 105, r: 50 },
@@ -1035,6 +1541,20 @@
           id: 'dino',
           name: 'Khủng long',
           emoji: '🦕',
+          sampleBg: '#3798FF',
+          sampleFills: {
+            ground: '#A0643C',
+            sun: '#FFD43B',
+            spike_1: '#FF8C1A',
+            spike_2: '#FF8C1A',
+            spike_3: '#FF8C1A',
+            spike_4: '#FF8C1A',
+            body: '#2ED573',
+            belly: '#FFD43B',
+            spot_1: '#1ABC9C',
+            spot_2: '#1ABC9C',
+            spot_3: '#1ABC9C',
+          },
           regions: [
             { id: 'ground', tag: 'path', d: 'M0,492 Q400,458 800,492 L800,600 L0,600 Z' },
             { id: 'sun', tag: 'circle', cx: 682, cy: 108, r: 52 },
@@ -1059,6 +1579,21 @@
           id: 'fish',
           name: 'Cá vui vẻ',
           emoji: '🐟',
+          sampleBg: '#3798FF',
+          sampleFills: {
+            sand: '#FFD43B',
+            weed_l: '#2ED573',
+            weed_r: '#2ED573',
+            tail: '#FF8C1A',
+            fin_top: '#FFD43B',
+            fin_bot: '#FFD43B',
+            body: '#FF8C1A',
+            stripe_1: '#FF4757',
+            stripe_2: '#FFD43B',
+            bub_1: '#FFFFFF',
+            bub_2: '#FFFFFF',
+            bub_3: '#FFFFFF',
+          },
           regions: [
             { id: 'sand', tag: 'path', d: 'M0,505 Q220,468 420,505 T800,498 L800,600 L0,600 Z' },
             { id: 'weed_l', tag: 'path', d: 'M95,520 C72,460 112,415 88,358 C128,388 148,452 132,520 Z' },
@@ -1083,6 +1618,21 @@
           id: 'flower',
           name: 'Bông hoa',
           emoji: '🌸',
+          sampleBg: '#FFFDF2',
+          sampleFills: {
+            stem: '#2ED573',
+            leaf_l: '#2ED573',
+            leaf_r: '#2ED573',
+            pot_base: '#FF4757',
+            pot_rim: '#FF8C1A',
+            petal_1: '#FF6B9D',
+            petal_2: '#A55EEA',
+            petal_3: '#FF6B9D',
+            petal_4: '#A55EEA',
+            petal_5: '#FF6B9D',
+            petal_6: '#A55EEA',
+            center: '#FFD43B',
+          },
           regions: [
             { id: 'stem', tag: 'rect', x: 384, y: 295, width: 32, height: 155, rx: 12 },
             { id: 'leaf_l', tag: 'path', d: 'M384,395 C312,332 232,358 242,415 C252,462 332,450 384,415 Z' },
@@ -1107,6 +1657,20 @@
           id: 'rocket',
           name: 'Tên lửa',
           emoji: '🚀',
+          sampleBg: '#5352ED',
+          sampleFills: {
+            planet: '#FF8C1A',
+            ring: '#FF6B9D',
+            star: '#FFD43B',
+            flame_out: '#FF8C1A',
+            flame_in: '#FFD43B',
+            fin_l: '#FF4757',
+            fin_r: '#FF4757',
+            body: '#FFFFFF',
+            nose: '#FF4757',
+            win_rim: '#FFD43B',
+            win_glass: '#1ABC9C',
+          },
           regions: [
             { id: 'planet', tag: 'circle', cx: 145, cy: 148, r: 52 },
             { id: 'ring', tag: 'path', d: 'M64,162 C64,136 226,112 226,136 C226,162 64,188 64,162 Z' },
@@ -1142,6 +1706,7 @@
         regionFills: {}, // { regionId: '#hex' }
         bgColor: '#FFFFFF',
         undoStack: [], // Array<{ bgColor, regionFills, imageData }>
+        halfwayTemplates: new Set(),
         celebratedTemplates: new Set(),
         rainbowHue: 0,
       };
@@ -1158,9 +1723,17 @@
         fillSvg: document.getElementById('fill-svg'),
         outlineSvg: document.getElementById('outline-svg'),
         detailsSvg: document.getElementById('details-svg'),
+        sampleCard: document.getElementById('sample-card'),
+        sampleSvg: document.getElementById('sample-svg'),
+        sampleZoomIcon: document.getElementById('sample-zoom-icon'),
         canvas: document.getElementById('draw-canvas'),
         fxLayer: document.getElementById('fx-layer'),
         paperBox: document.getElementById('paper-box'),
+        confettiCanvas: document.getElementById('confetti-canvas'),
+        celebrateBanner: document.getElementById('celebrate-banner'),
+        celebrateEmoji: document.getElementById('celebrate-emoji'),
+        celebrateTitle: document.getElementById('celebrate-title'),
+        celebrateSubtitle: document.getElementById('celebrate-subtitle'),
         colorRow: document.getElementById('color-row'),
         stickerRow: document.getElementById('sticker-row'),
         btnUndo: document.getElementById('btn-undo'),
@@ -1171,8 +1744,6 @@
         soundIcon: document.getElementById('sound-icon'),
         progressPill: document.getElementById('progress-pill'),
         progressText: document.getElementById('progress-text'),
-        cheerBanner: document.getElementById('cheer-banner'),
-        cheerText: document.getElementById('cheer-text'),
         clearModal: document.getElementById('clear-modal'),
         modalCancel: document.getElementById('modal-cancel'),
         modalConfirm: document.getElementById('modal-confirm'),
@@ -1180,13 +1751,21 @@
         sizeButtons: Array.from(document.querySelectorAll('.size-btn')),
       };
 
+      const celebrator = new Celebrator(
+        el.confettiCanvas,
+        el.celebrateBanner,
+        el.celebrateEmoji,
+        el.celebrateTitle,
+        el.celebrateSubtitle
+      );
+
       const ctx = el.canvas.getContext('2d');
       ctx.scale(2, 2); // High-DPI 1600x1200 -> logical 800x600
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
       /* ========================
-       * 6. SVG TEMPLATE RENDERING
+       * 6. SVG TEMPLATE RENDERING & MINI PRE-COLORED SAMPLE
        * ======================== */
       const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -1203,6 +1782,47 @@
         return node;
       }
 
+      function renderSamplePreview() {
+        if (state.mode !== 'color') {
+          el.sampleCard.classList.add('hidden');
+          el.sampleCard.classList.remove('expanded');
+          el.sampleZoomIcon.textContent = '🔍';
+          return;
+        }
+        el.sampleCard.classList.remove('hidden');
+        el.sampleSvg.innerHTML = '';
+
+        const tpl = getCurrentTemplate();
+        const bgRect = document.createElementNS(SVG_NS, 'rect');
+        bgRect.setAttribute('x', '0');
+        bgRect.setAttribute('y', '0');
+        bgRect.setAttribute('width', '800');
+        bgRect.setAttribute('height', '600');
+        bgRect.setAttribute('fill', tpl.sampleBg || '#FFFFFF');
+        el.sampleSvg.appendChild(bgRect);
+
+        tpl.regions.forEach((region) => {
+          const shape = createSvgElement(region);
+          shape.setAttribute('fill', (tpl.sampleFills && tpl.sampleFills[region.id]) || '#FFFFFF');
+          shape.setAttribute('stroke', '#2B2D42');
+          shape.setAttribute('stroke-width', '8');
+          shape.setAttribute('stroke-linecap', 'round');
+          shape.setAttribute('stroke-linejoin', 'round');
+          el.sampleSvg.appendChild(shape);
+        });
+
+        if (tpl.details) {
+          const g = document.createElementNS(SVG_NS, 'g');
+          g.setAttribute('fill', 'none');
+          g.setAttribute('stroke', '#2B2D42');
+          g.setAttribute('stroke-width', '7');
+          g.setAttribute('stroke-linecap', 'round');
+          g.setAttribute('stroke-linejoin', 'round');
+          g.innerHTML = tpl.details;
+          el.sampleSvg.appendChild(g);
+        }
+      }
+
       function renderTemplateLayers() {
         el.fillSvg.innerHTML = '';
         el.outlineSvg.innerHTML = '';
@@ -1217,6 +1837,8 @@
         bgRect.setAttribute('fill', state.bgColor);
         bgRect.dataset.region = '__bg__';
         el.fillSvg.appendChild(bgRect);
+
+        renderSamplePreview();
 
         if (state.mode !== 'color') {
           el.progressPill.classList.add('hidden');
@@ -1257,6 +1879,13 @@
         updateProgress();
       }
 
+      function getFilledRegionCount() {
+        const tpl = getCurrentTemplate();
+        return tpl.regions.filter(
+          (r) => state.regionFills[r.id] && state.regionFills[r.id].toUpperCase() !== '#FFFFFF'
+        ).length;
+      }
+
       function updateProgress() {
         if (state.mode !== 'color') {
           el.progressPill.classList.add('hidden');
@@ -1265,14 +1894,31 @@
         el.progressPill.classList.remove('hidden');
         const tpl = getCurrentTemplate();
         const total = tpl.regions.length;
-        const filled = tpl.regions.filter(
-          (r) => state.regionFills[r.id] && state.regionFills[r.id].toUpperCase() !== '#FFFFFF'
-        ).length;
+        const filled = getFilledRegionCount();
         el.progressText.textContent = `${filled} / ${total}`;
 
-        if (filled === total && total > 0 && !state.celebratedTemplates.has(tpl.id)) {
+        const halfTarget = Math.ceil(total / 2);
+        if (filled >= halfTarget && filled < total && !state.halfwayTemplates.has(tpl.id)) {
+          state.halfwayTemplates.add(tpl.id);
+          sound.playHalfway();
+          celebrator.show({
+            emoji: '🎉',
+            title: 'Giỏi quá Mango!',
+            subtitle: 'Con tô được một nửa bức tranh rồi! Cố lên nhé!',
+            count: 130,
+            durationMs: 3600,
+          });
+        } else if (filled === total && total > 0 && !state.celebratedTemplates.has(tpl.id)) {
           state.celebratedTemplates.add(tpl.id);
-          triggerCelebration('Bé tô xong rồi! Giỏi quá!');
+          state.halfwayTemplates.add(tpl.id);
+          sound.playComplete();
+          celebrator.show({
+            emoji: '🏆',
+            title: 'Đỉnh quá Mango!',
+            subtitle: 'Con đã tô xong bức tranh thật đẹp! Chọn tranh mới nhé!',
+            count: 260,
+            durationMs: 5500,
+          });
         }
       }
 
@@ -1300,14 +1946,17 @@
         ctx.putImageData(prev.imageData, 0, 0);
         renderTemplateLayers();
         el.btnUndo.disabled = state.undoStack.length === 0;
-        SFX.undo();
+        sound.playUndo();
       }
 
       function resetArtwork(recordUndo = true) {
         if (recordUndo) pushUndoState();
         state.regionFills = {};
         state.bgColor = '#FFFFFF';
+        state.halfwayTemplates.delete(state.templateId);
         state.celebratedTemplates.delete(state.templateId);
+        celebrator.hide();
+        sound.stopSpeech();
         ctx.clearRect(0, 0, 800, 600);
         renderTemplateLayers();
       }
@@ -1511,29 +2160,15 @@
         }
       }
 
-      let cheerTimeout = null;
-      function triggerCelebration(customMsg) {
-        SFX.cheer();
-        const msg = customMsg || CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
-        el.cheerText.textContent = msg;
-        el.cheerBanner.classList.add('show');
-        clearTimeout(cheerTimeout);
-        cheerTimeout = setTimeout(() => {
-          el.cheerBanner.classList.remove('show');
-        }, 2100);
-
-        // Confetti shower inside paper box
-        const confettiColors = ['#FF4757', '#FF8C1A', '#FFD43B', '#2ED573', '#3798FF', '#A55EEA', '#FF6B9D'];
-        for (let i = 0; i < 36; i++) {
-          const piece = document.createElement('div');
-          piece.className = 'confetti-piece';
-          piece.style.left = `${Math.random() * 100}%`;
-          piece.style.background = confettiColors[i % confettiColors.length];
-          piece.style.setProperty('--dur', `${1.3 + Math.random() * 1.1}s`);
-          piece.style.animationDelay = `${Math.random() * 0.35}s`;
-          el.fxLayer.appendChild(piece);
-          setTimeout(() => piece.remove(), 2600);
-        }
+      function triggerCheer() {
+        sound.playCheer();
+        celebrator.show({
+          emoji: '🌟',
+          title: 'Tuyệt vời Mango!',
+          subtitle: 'Họa sĩ nhí Mango vẽ đẹp quá đi thôi!',
+          count: 160,
+          durationMs: 3800,
+        });
       }
 
       /* ========================
@@ -1570,7 +2205,7 @@
           state.bgColor = state.color;
           const bgNode = el.fillSvg.querySelector('[data-region="__bg__"]');
           if (bgNode) bgNode.setAttribute('fill', state.bgColor);
-          SFX.fill();
+          sound.playFill(2);
           spawnSparkles(e.clientX, e.clientY);
           return;
         }
@@ -1581,7 +2216,7 @@
           state.regionFills[regionId] = state.color;
           const targetNode = el.fillSvg.querySelector(`[data-region="${regionId}"]`);
           if (targetNode) targetNode.setAttribute('fill', state.color);
-          SFX.fill();
+          sound.playFill(getFilledRegionCount());
           spawnSparkles(e.clientX, e.clientY);
           updateProgress();
         }
@@ -1617,7 +2252,7 @@
       el.canvas.addEventListener('pointerdown', (e) => {
         if (activePointerId !== null && activePointerId !== e.pointerId) return;
         e.preventDefault();
-        ensureAudio();
+        sound.ensureContext();
 
         if (state.tool === 'bucket') {
           handleFillAt(e);
@@ -1629,7 +2264,7 @@
           const pt = getLogicalCoords(e);
           const scale = state.brushSize <= 12 ? 0.8 : state.brushSize >= 34 ? 1.45 : 1.15;
           drawSticker(state.stickerId, pt.x, pt.y, scale);
-          SFX.stamp();
+          sound.playStamp();
           spawnSparkles(e.clientX, e.clientY);
           return;
         }
@@ -1694,7 +2329,7 @@
       }
 
       async function saveArtwork() {
-        SFX.pop();
+        sound.ensureContext();
         try {
           const exportCanvas = document.createElement('canvas');
           exportCanvas.width = 1600;
@@ -1720,10 +2355,18 @@
 
           const link = document.createElement('a');
           const fileSlug = state.mode === 'color' ? state.templateId : 've-tu-do';
-          link.download = `tranh-cua-be-${fileSlug}.png`;
+          link.download = `tranh-cua-mango-${fileSlug}.png`;
           link.href = exportCanvas.toDataURL('image/png');
           link.click();
-          triggerCelebration('Đã lưu tranh của bé!');
+
+          sound.playSaved();
+          celebrator.show({
+            emoji: '📷',
+            title: 'Đã lưu tranh của Mango!',
+            subtitle: 'Bức tranh xinh quá đi thôi!',
+            count: 140,
+            durationMs: 3600,
+          });
         } catch (err) {
           console.error('Export failed:', err);
         }
@@ -1734,13 +2377,13 @@
        * ======================== */
       function buildTemplatesUI() {
         el.templateBar.innerHTML = '';
-        TEMPLATES.forEach((tpl) => {
+        TEMPLATES.forEach((tpl, idx) => {
           const btn = document.createElement('button');
           btn.className = 'template-chip' + (tpl.id === state.templateId ? ' active' : '');
           btn.innerHTML = `<span class="emoji">${tpl.emoji}</span><span>${tpl.name}</span>`;
           btn.addEventListener('click', () => {
             if (state.templateId === tpl.id) return;
-            SFX.pop();
+            sound.playPop(idx);
             state.templateId = tpl.id;
             state.undoStack = [];
             el.btnUndo.disabled = true;
@@ -1760,7 +2403,7 @@
 
       function buildPaletteUI() {
         el.colorRow.innerHTML = '';
-        COLORS.forEach((c) => {
+        COLORS.forEach((c, idx) => {
           const btn = document.createElement('button');
           btn.className = 'color-swatch' + (c.light ? ' light-swatch' : '') + (c.hex === state.color ? ' active' : '');
           btn.style.backgroundColor = c.hex;
@@ -1768,7 +2411,7 @@
           btn.setAttribute('aria-label', `Màu ${c.name}`);
           btn.dataset.hex = c.hex;
           btn.addEventListener('click', () => {
-            SFX.pop();
+            sound.playPop(idx);
             state.color = c.hex;
             if (state.tool === 'eraser' || state.tool === 'rainbow') {
               setTool(state.mode === 'color' ? 'bucket' : 'brush');
@@ -1787,7 +2430,7 @@
 
       function buildStickersUI() {
         el.stickerRow.innerHTML = '';
-        STICKERS.forEach((st) => {
+        STICKERS.forEach((st, idx) => {
           const btn = document.createElement('button');
           btn.className = 'sticker-btn' + (st.id === state.stickerId ? ' active' : '');
           btn.textContent = st.icon;
@@ -1795,7 +2438,7 @@
           btn.setAttribute('aria-label', st.name);
           btn.dataset.stickerId = st.id;
           btn.addEventListener('click', () => {
-            SFX.pop();
+            sound.playPop(idx);
             state.stickerId = st.id;
             updateStickerActiveState();
           });
@@ -1821,7 +2464,7 @@
 
       function setMode(mode) {
         if (state.mode === mode) return;
-        SFX.pop();
+        sound.playPop(2);
         state.mode = mode;
         el.modeColor.classList.toggle('active', mode === 'color');
         el.modeColor.setAttribute('aria-selected', String(mode === 'color'));
@@ -1838,18 +2481,26 @@
         requestAnimationFrame(fitPaperBox);
       }
 
+      // Wire sample-card zoom toggle
+      el.sampleCard.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playPop(4);
+        const expanded = el.sampleCard.classList.toggle('expanded');
+        el.sampleZoomIcon.textContent = expanded ? '✖️' : '🔍';
+      });
+
       // Wire tool buttons
-      el.toolButtons.forEach((btn) => {
+      el.toolButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
-          SFX.pop();
+          sound.playPop(idx);
           setTool(btn.dataset.tool);
         });
       });
 
       // Wire brush size buttons
-      el.sizeButtons.forEach((btn) => {
+      el.sizeButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => {
-          SFX.pop();
+          sound.playPop(idx + 3);
           state.brushSize = Number(btn.dataset.size);
           el.sizeButtons.forEach((b) => b.classList.toggle('active', b === btn));
         });
@@ -1861,28 +2512,29 @@
 
       // Wire top bar actions
       el.btnUndo.addEventListener('click', undo);
-      el.btnCheer.addEventListener('click', () => triggerCelebration());
+      el.btnCheer.addEventListener('click', triggerCheer);
       el.btnSave.addEventListener('click', saveArtwork);
       el.btnSound.addEventListener('click', () => {
-        soundEnabled = !soundEnabled;
-        el.soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
-        el.btnSound.setAttribute('aria-pressed', String(soundEnabled));
-        if (soundEnabled) SFX.pop();
+        const next = !sound.enabled;
+        sound.setEnabled(next);
+        el.soundIcon.textContent = next ? '🔊' : '🔇';
+        el.btnSound.setAttribute('aria-pressed', String(next));
+        if (next) sound.playPop(3);
       });
 
       // Clear confirmation modal
       el.btnClear.addEventListener('click', () => {
-        SFX.pop();
+        sound.playPop(0);
         el.clearModal.classList.add('open');
       });
       el.modalCancel.addEventListener('click', () => {
-        SFX.pop();
+        sound.playPop(2);
         el.clearModal.classList.remove('open');
       });
       el.modalConfirm.addEventListener('click', () => {
         el.clearModal.classList.remove('open');
         resetArtwork(true);
-        SFX.undo();
+        sound.playUndo();
       });
       el.clearModal.addEventListener('click', (e) => {
         if (e.target === el.clearModal) {
@@ -1890,7 +2542,7 @@
         }
       });
 
-      // Keep paper box fitting cleanly in container on resize
+      // Keep paper box & confetti canvas fitting cleanly in container on resize
       const stageWrap = document.getElementById('stage-wrap');
       function fitPaperBox() {
         const pad = 20;
@@ -1905,6 +2557,7 @@
         }
         el.paperBox.style.width = `${Math.floor(w)}px`;
         el.paperBox.style.height = `${Math.floor(h)}px`;
+        celebrator.resize();
       }
 
       window.addEventListener('resize', fitPaperBox);
