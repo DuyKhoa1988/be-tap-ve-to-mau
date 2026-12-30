@@ -389,20 +389,21 @@
       overflow: hidden;
     }
 
-    /* Pre-colored Reference Card in top-left corner */
+    /* Movable Pre-colored Reference Card */
     .sample-card {
       position: absolute;
       top: 10px;
       left: 10px;
-      z-index: 6;
-      width: 118px;
+      z-index: 8;
+      width: 112px;
       background: rgba(255, 255, 255, 0.96);
       border: 3px solid #FFD8A8;
       border-radius: 16px;
       padding: 5px 5px 4px;
       box-shadow: 0 6px 18px rgba(99, 66, 30, 0.18);
-      cursor: pointer;
-      transition: width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.15s ease, box-shadow 0.2s ease;
+      cursor: grab;
+      touch-action: none;
+      transition: width 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .sample-card:hover {
@@ -410,8 +411,16 @@
       box-shadow: 0 8px 22px rgba(232, 93, 4, 0.22);
     }
 
+    .sample-card.dragging {
+      cursor: grabbing;
+      transition: none;
+      border-color: #FF8C1A;
+      box-shadow: 0 16px 34px rgba(99, 66, 30, 0.3);
+      z-index: 9;
+    }
+
     .sample-card.expanded {
-      width: min(240px, 46%);
+      width: min(230px, 46%);
       border-color: #FF8C1A;
       box-shadow: 0 14px 32px rgba(99, 66, 30, 0.28);
     }
@@ -908,22 +917,22 @@
           <svg id="details-svg" class="paper-layer" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
           <div id="fx-layer" class="paper-layer"></div>
 
-          <!-- Pre-colored mini reference picture -->
-          <button type="button" class="sample-card" id="sample-card" title="Bấm để phóng to / thu nhỏ tranh mẫu" aria-label="Tranh mẫu tô sẵn">
-            <span class="sample-thumb">
-              <svg id="sample-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
-            </span>
-            <span class="sample-caption">
-              <span>Tranh mẫu</span>
-              <span id="sample-zoom-icon">🔍</span>
-            </span>
-          </button>
-
           <div class="progress-pill" id="progress-pill">
             <span>🌟</span>
             <span id="progress-text">0 / 0</span>
           </div>
         </div>
+
+        <!-- Movable pre-colored mini reference picture -->
+        <button type="button" class="sample-card" id="sample-card" title="Kéo để di chuyển • Bấm để phóng to / thu nhỏ" aria-label="Tranh mẫu tô sẵn có thể di chuyển">
+          <span class="sample-thumb">
+            <svg id="sample-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"></svg>
+          </span>
+          <span class="sample-caption">
+            <span>✋ Mẫu</span>
+            <span id="sample-zoom-icon">🔍</span>
+          </span>
+        </button>
 
         <!-- Physics Confetti Canvas & Celebrate Banner (inspired by Mango Pop It 3D) -->
         <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
@@ -2515,13 +2524,92 @@
         requestAnimationFrame(fitPaperBox);
       }
 
-      // Wire sample-card zoom toggle
-      el.sampleCard.addEventListener('click', (e) => {
+      const stageWrap = document.getElementById('stage-wrap');
+
+      // Draggable + Tap-to-Zoom pre-colored sample card
+      const sampleDrag = {
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        origLeft: 10,
+        origTop: 10,
+        moved: false,
+        hasCustomPos: false,
+      };
+
+      function clampSamplePosition(left, top) {
+        const margin = 6;
+        const maxLeft = Math.max(margin, stageWrap.clientWidth - el.sampleCard.offsetWidth - margin);
+        const maxTop = Math.max(margin, stageWrap.clientHeight - el.sampleCard.offsetHeight - margin);
+        return {
+          left: Math.min(Math.max(margin, left), maxLeft),
+          top: Math.min(Math.max(margin, top), maxTop),
+        };
+      }
+
+      function applySamplePosition(left, top) {
+        const clamped = clampSamplePosition(left, top);
+        el.sampleCard.style.left = `${Math.round(clamped.left)}px`;
+        el.sampleCard.style.top = `${Math.round(clamped.top)}px`;
+      }
+
+      el.sampleCard.addEventListener('pointerdown', (e) => {
+        if (sampleDrag.pointerId !== null) return;
+        e.preventDefault();
         e.stopPropagation();
-        sound.playPop(4);
-        const expanded = el.sampleCard.classList.toggle('expanded');
-        el.sampleZoomIcon.textContent = expanded ? '✖️' : '🔍';
+        sound.ensureContext();
+
+        const wrapRect = stageWrap.getBoundingClientRect();
+        const cardRect = el.sampleCard.getBoundingClientRect();
+        sampleDrag.pointerId = e.pointerId;
+        sampleDrag.startX = e.clientX;
+        sampleDrag.startY = e.clientY;
+        sampleDrag.origLeft = cardRect.left - wrapRect.left;
+        sampleDrag.origTop = cardRect.top - wrapRect.top;
+        sampleDrag.moved = false;
+
+        el.sampleCard.setPointerCapture(e.pointerId);
       });
+
+      el.sampleCard.addEventListener('pointermove', (e) => {
+        if (sampleDrag.pointerId !== e.pointerId) return;
+        e.preventDefault();
+        const dx = e.clientX - sampleDrag.startX;
+        const dy = e.clientY - sampleDrag.startY;
+        if (!sampleDrag.moved && Math.hypot(dx, dy) >= 7) {
+          sampleDrag.moved = true;
+          sampleDrag.hasCustomPos = true;
+          el.sampleCard.classList.add('dragging');
+        }
+        if (sampleDrag.moved) {
+          applySamplePosition(sampleDrag.origLeft + dx, sampleDrag.origTop + dy);
+        }
+      });
+
+      function endSampleDrag(e) {
+        if (sampleDrag.pointerId !== e.pointerId) return;
+        const wasDragged = sampleDrag.moved;
+        sampleDrag.pointerId = null;
+        el.sampleCard.classList.remove('dragging');
+
+        if (!wasDragged) {
+          sound.playPop(4);
+          const expanded = el.sampleCard.classList.toggle('expanded');
+          el.sampleZoomIcon.textContent = expanded ? '✖️' : '🔍';
+          // Re-clamp after zoom transition starts/ends so card never overflows an edge
+          const reclamp = () => {
+            if (!sampleDrag.hasCustomPos) return;
+            const wrapRect = stageWrap.getBoundingClientRect();
+            const cardRect = el.sampleCard.getBoundingClientRect();
+            applySamplePosition(cardRect.left - wrapRect.left, cardRect.top - wrapRect.top);
+          };
+          requestAnimationFrame(reclamp);
+          setTimeout(reclamp, 240);
+        }
+      }
+
+      el.sampleCard.addEventListener('pointerup', endSampleDrag);
+      el.sampleCard.addEventListener('pointercancel', endSampleDrag);
 
       // Wire tool buttons
       el.toolButtons.forEach((btn, idx) => {
@@ -2576,8 +2664,7 @@
         }
       });
 
-      // Keep paper box & confetti canvas fitting cleanly in container on resize
-      const stageWrap = document.getElementById('stage-wrap');
+      // Keep paper box, confetti canvas & dragged sample card fitting cleanly on resize
       function fitPaperBox() {
         const pad = 20;
         const availW = Math.max(200, stageWrap.clientWidth - pad);
@@ -2592,6 +2679,12 @@
         el.paperBox.style.width = `${Math.floor(w)}px`;
         el.paperBox.style.height = `${Math.floor(h)}px`;
         celebrator.resize();
+
+        if (sampleDrag.hasCustomPos && !el.sampleCard.classList.contains('hidden')) {
+          const left = parseFloat(el.sampleCard.style.left) || 10;
+          const top = parseFloat(el.sampleCard.style.top) || 10;
+          applySamplePosition(left, top);
+        }
       }
 
       window.addEventListener('resize', fitPaperBox);
