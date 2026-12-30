@@ -1,0 +1,25 @@
+{
+  "name": "Mango Tập Vẽ & Tô Màu",
+  "short_name": "Mango Tô Màu",
+  "description": "Game vẽ hình và tô màu đơn giản, vui nhộn cho bé Mango.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FF8C1A",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
