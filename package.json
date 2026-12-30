@@ -1,0 +1,12 @@
+{
+  "name": "be-tap-ve-to-mau",
+  "version": "1.0.0",
+  "description": "Game vẽ hình và tô màu đơn giản cho bé 4 tuổi",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
