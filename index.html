@@ -1760,6 +1760,214 @@
             <path d="M380,275 Q395,264 412,272" stroke-width="5" />
           `,
         },
+        {
+          id: 'bear',
+          name: 'Gấu bông',
+          emoji: '🐻',
+          sampleBg: '#FFF8E1',
+          sampleFills: {
+            ear_l: '#A0643C',
+            ear_l_in: '#FFD43B',
+            ear_r: '#A0643C',
+            ear_r_in: '#FFD43B',
+            arm_l: '#A0643C',
+            arm_r: '#A0643C',
+            body: '#A0643C',
+            belly: '#FFD43B',
+            foot_l: '#A0643C',
+            foot_l_pad: '#FFD43B',
+            foot_r: '#A0643C',
+            foot_r_pad: '#FFD43B',
+            head: '#A0643C',
+            snout: '#FFD43B',
+            nose: '#2F3542',
+            heart: '#FF4757',
+          },
+          regions: [
+            { id: 'ear_l', tag: 'circle', cx: 292, cy: 122, r: 52 },
+            { id: 'ear_l_in', tag: 'circle', cx: 292, cy: 122, r: 28 },
+            { id: 'ear_r', tag: 'circle', cx: 508, cy: 122, r: 52 },
+            { id: 'ear_r_in', tag: 'circle', cx: 508, cy: 122, r: 28 },
+            { id: 'arm_l', tag: 'ellipse', cx: 256, cy: 368, rx: 46, ry: 74, transform: 'rotate(28 256 368)' },
+            { id: 'arm_r', tag: 'ellipse', cx: 544, cy: 368, rx: 46, ry: 74, transform: 'rotate(-28 544 368)' },
+            { id: 'body', tag: 'ellipse', cx: 400, cy: 408, rx: 128, ry: 132 },
+            { id: 'belly', tag: 'ellipse', cx: 400, cy: 422, rx: 82, ry: 88 },
+            { id: 'foot_l', tag: 'ellipse', cx: 298, cy: 506, rx: 58, ry: 44 },
+            { id: 'foot_l_pad', tag: 'ellipse', cx: 298, cy: 510, rx: 30, ry: 22 },
+            { id: 'foot_r', tag: 'ellipse', cx: 502, cy: 506, rx: 58, ry: 44 },
+            { id: 'foot_r_pad', tag: 'ellipse', cx: 502, cy: 510, rx: 30, ry: 22 },
+            { id: 'head', tag: 'circle', cx: 400, cy: 205, r: 112 },
+            { id: 'snout', tag: 'ellipse', cx: 400, cy: 238, rx: 54, ry: 42 },
+            { id: 'nose', tag: 'ellipse', cx: 400, cy: 220, rx: 20, ry: 14 },
+            { id: 'heart', tag: 'path', d: 'M400,456 C348,424 348,376 380,376 C392,376 398,386 400,392 C402,386 408,376 420,376 C452,376 452,424 400,456 Z' },
+          ],
+          details: `
+            <circle cx="352" cy="186" r="12" fill="#2B2D42" stroke="none"/>
+            <circle cx="348" cy="182" r="4" fill="#FFFFFF" stroke="none"/>
+            <circle cx="448" cy="186" r="12" fill="#2B2D42" stroke="none"/>
+            <circle cx="444" cy="182" r="4" fill="#FFFFFF" stroke="none"/>
+            <path d="M400,234 L400,252 M376,254 Q388,268 400,252 Q412,268 424,254" />
+          `,
+        },
+        {
+          id: 'duck',
+          name: 'Vịt con',
+          emoji: '🦆',
+          sampleBg: '#EBF8FF',
+          sampleFills: {
+            pond: '#3798FF',
+            pad: '#2ED573',
+            lotus: '#FF6B9D',
+            sun: '#FFD43B',
+            tail: '#FFD43B',
+            body: '#FFD43B',
+            wing: '#FF8C1A',
+            head: '#FFD43B',
+            beak: '#FF8C1A',
+            hat_base: '#FF4757',
+            hat_pom: '#1ABC9C',
+          },
+          regions: [
+            { id: 'pond', tag: 'path', d: 'M0,445 Q135,418 265,445 T535,445 T800,445 L800,600 L0,600 Z' },
+            { id: 'pad', tag: 'ellipse', cx: 650, cy: 505, rx: 95, ry: 34 },
+            { id: 'lotus', tag: 'path', d: 'M650,492 C618,488 606,455 628,442 C634,424 666,424 672,442 C694,455 682,488 650,492 Z' },
+            { id: 'sun', tag: 'circle', cx: 678, cy: 108, r: 52 },
+            { id: 'tail', tag: 'path', d: 'M512,350 C575,332 612,285 602,258 C575,275 542,292 505,305 Z' },
+            { id: 'body', tag: 'path', d: 'M202,388 C202,302 290,274 396,282 C506,290 562,338 552,412 C542,468 468,488 378,488 C268,488 202,452 202,388 Z' },
+            { id: 'wing', tag: 'path', d: 'M312,352 C382,326 472,346 478,402 C482,440 402,454 335,432 C305,422 290,362 312,352 Z' },
+            { id: 'head', tag: 'circle', cx: 295, cy: 235, r: 96 },
+            { id: 'beak', tag: 'path', d: 'M208,236 C148,236 135,264 152,282 C170,298 214,292 228,274 Z' },
+            { id: 'hat_base', tag: 'path', d: 'M235,152 C245,102 345,102 355,152 Z' },
+            { id: 'hat_pom', tag: 'circle', cx: 295, cy: 96, r: 22 },
+          ],
+          details: `
+            <circle cx="268" cy="218" r="13" fill="#2B2D42" stroke="none"/>
+            <circle cx="264" cy="214" r="4.5" fill="#FFFFFF" stroke="none"/>
+            <path d="M158,266 Q186,276 212,265" />
+            <path d="M75,522 Q130,506 185,522 M285,542 Q345,526 405,542 M465,515 Q510,502 555,515" />
+            <path d="M678,36 L678,18 M678,180 L678,198 M606,108 L588,108 M750,108 L768,108" />
+          `,
+        },
+        {
+          id: 'icecream',
+          name: 'Kem ngon',
+          emoji: '🍦',
+          sampleBg: '#FFFDF2',
+          sampleFills: {
+            star_l: '#FFD43B',
+            star_r: '#A55EEA',
+            heart_l: '#FF6B9D',
+            heart_r: '#FF4757',
+            cone: '#A0643C',
+            cone_rim: '#FF8C1A',
+            scoop_l: '#1ABC9C',
+            scoop_r: '#FFD43B',
+            scoop_top: '#FF6B9D',
+            leaf: '#2ED573',
+            cherry: '#FF4757',
+          },
+          regions: [
+            { id: 'star_l', tag: 'path', d: 'M145,130 L158,166 L196,169 L167,194 L176,232 L145,212 L114,232 L123,194 L94,169 L132,166 Z' },
+            { id: 'star_r', tag: 'path', d: 'M655,155 L668,191 L706,194 L677,219 L686,257 L655,237 L624,257 L633,219 L604,194 L642,191 Z' },
+            { id: 'heart_l', tag: 'path', d: 'M158,432 C112,402 112,358 140,358 C150,358 156,368 158,374 C160,368 166,358 176,358 C204,358 204,402 158,432 Z' },
+            { id: 'heart_r', tag: 'path', d: 'M642,422 C596,392 596,348 624,348 C634,348 640,358 642,364 C644,358 650,348 660,348 C688,348 688,392 642,422 Z' },
+            { id: 'cone', tag: 'path', d: 'M292,340 L508,340 L400,564 Z' },
+            { id: 'cone_rim', tag: 'rect', x: 274, y: 312, width: 252, height: 42, rx: 18 },
+            { id: 'scoop_l', tag: 'circle', cx: 336, cy: 266, r: 78 },
+            { id: 'scoop_r', tag: 'circle', cx: 464, cy: 266, r: 78 },
+            { id: 'scoop_top', tag: 'circle', cx: 400, cy: 178, r: 84 },
+            { id: 'leaf', tag: 'path', d: 'M424,78 C452,42 504,52 496,86 C488,112 446,102 424,78 Z' },
+            { id: 'cherry', tag: 'circle', cx: 400, cy: 86, r: 34 },
+          ],
+          details: `
+            <path d="M326,385 L474,385 M352,438 L448,438 M376,492 L424,492" />
+            <circle cx="374" cy="172" r="9" fill="#2B2D42" stroke="none"/>
+            <circle cx="426" cy="172" r="9" fill="#2B2D42" stroke="none"/>
+            <path d="M376,198 Q400,220 424,198" />
+          `,
+        },
+        {
+          id: 'train',
+          name: 'Tàu hỏa',
+          emoji: '🚂',
+          requireBg: true,
+          sampleBg: '#3798FF',
+          sampleFills: {
+            grass: '#2ED573',
+            smoke_1: '#FFFFFF',
+            smoke_2: '#FFFFFF',
+            chimney: '#FF8C1A',
+            bumper: '#FF8C1A',
+            boiler: '#FF4757',
+            cab: '#FFD43B',
+            window: '#1ABC9C',
+            roof: '#A55EEA',
+            wheel_1: '#2F3542',
+            hub_1: '#FFD43B',
+            wheel_2: '#2F3542',
+            hub_2: '#FFD43B',
+            wheel_3: '#2F3542',
+            hub_3: '#FFD43B',
+          },
+          regions: [
+            { id: 'grass', tag: 'rect', x: 0, y: 478, width: 800, height: 122 },
+            { id: 'smoke_1', tag: 'circle', cx: 235, cy: 130, r: 36 },
+            { id: 'smoke_2', tag: 'circle', cx: 305, cy: 88, r: 46 },
+            { id: 'chimney', tag: 'path', d: 'M198,186 L272,186 L260,285 L210,285 Z' },
+            { id: 'bumper', tag: 'path', d: 'M158,395 L98,468 L178,468 Z' },
+            { id: 'boiler', tag: 'rect', x: 158, y: 278, width: 280, height: 186, rx: 24 },
+            { id: 'cab', tag: 'rect', x: 422, y: 185, width: 224, height: 279, rx: 16 },
+            { id: 'window', tag: 'rect', x: 466, y: 226, width: 136, height: 108, rx: 16 },
+            { id: 'roof', tag: 'path', d: 'M396,192 C412,142 656,142 672,192 Z' },
+            { id: 'wheel_1', tag: 'circle', cx: 236, cy: 468, r: 58 },
+            { id: 'hub_1', tag: 'circle', cx: 236, cy: 468, r: 26 },
+            { id: 'wheel_2', tag: 'circle', cx: 382, cy: 468, r: 58 },
+            { id: 'hub_2', tag: 'circle', cx: 382, cy: 468, r: 26 },
+            { id: 'wheel_3', tag: 'circle', cx: 548, cy: 460, r: 66 },
+            { id: 'hub_3', tag: 'circle', cx: 548, cy: 460, r: 30 },
+          ],
+          details: `
+            <path d="M180,342 L405,342" />
+            <path d="M20,528 L780,528" />
+            <circle cx="194" cy="310" r="9" fill="#2B2D42" stroke="none"/>
+          `,
+        },
+        {
+          id: 'boat',
+          name: 'Thuyền buồm',
+          emoji: '⛵',
+          requireBg: true,
+          sampleBg: '#3798FF',
+          sampleFills: {
+            sun: '#FFD43B',
+            cloud: '#FFFFFF',
+            flag: '#A55EEA',
+            sail_l: '#FF4757',
+            sail_r: '#FF8C1A',
+            hull: '#A0643C',
+            port_1: '#FFD43B',
+            port_2: '#FFD43B',
+            port_3: '#FFD43B',
+            sea: '#1ABC9C',
+          },
+          regions: [
+            { id: 'sun', tag: 'circle', cx: 122, cy: 108, r: 52 },
+            { id: 'cloud', tag: 'path', d: 'M555,134 C522,134 505,104 526,82 C535,50 585,40 612,64 C645,48 692,72 682,107 C705,114 695,137 668,137 Z' },
+            { id: 'flag', tag: 'path', d: 'M400,72 L505,104 L400,136 Z' },
+            { id: 'sail_l', tag: 'path', d: 'M384,136 L384,368 L178,368 C228,274 295,196 384,136 Z' },
+            { id: 'sail_r', tag: 'path', d: 'M416,162 L416,368 L612,368 C568,284 502,216 416,162 Z' },
+            { id: 'hull', tag: 'path', d: 'M148,388 L652,388 L595,498 L205,498 Z' },
+            { id: 'port_1', tag: 'circle', cx: 292, cy: 440, r: 24 },
+            { id: 'port_2', tag: 'circle', cx: 400, cy: 440, r: 24 },
+            { id: 'port_3', tag: 'circle', cx: 508, cy: 440, r: 24 },
+            { id: 'sea', tag: 'path', d: 'M0,482 Q100,450 200,482 T400,482 T600,482 T800,482 L800,600 L0,600 Z' },
+          ],
+          details: `
+            <path d="M400,72 L400,388" stroke-width="8" />
+            <path d="M122,36 L122,18 M122,180 L122,198 M50,108 L32,108 M194,108 L212,108 M70,56 L58,44 M174,160 L186,172 M174,56 L186,44 M70,160 L58,172" />
+            <path d="M70,545 Q135,526 200,545 M335,552 Q400,534 465,552 M590,542 Q655,524 720,542" />
+          `,
+        },
       ];
 
       /* ========================
