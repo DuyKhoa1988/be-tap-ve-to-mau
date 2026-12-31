@@ -1968,6 +1968,409 @@
             <path d="M70,545 Q135,526 200,545 M335,552 Q400,534 465,552 M590,542 Q655,524 720,542" />
           `,
         },
+        {
+          id: 'sun',
+          name: 'Mặt trời',
+          emoji: '☀️',
+          requireBg: true,
+          sampleBg: '#3798FF',
+          sampleFills: {
+            ray_1: '#FF8C1A',
+            ray_2: '#FFD43B',
+            ray_3: '#FF8C1A',
+            ray_4: '#FFD43B',
+            ray_5: '#FF8C1A',
+            ray_6: '#FFD43B',
+            ray_7: '#FF8C1A',
+            ray_8: '#FFD43B',
+            face: '#FFD43B',
+            cheek_l: '#FF6B9D',
+            cheek_r: '#FF6B9D',
+            cloud_l: '#FFFFFF',
+            cloud_r: '#FFFFFF',
+          },
+          regions: [
+            { id: 'ray_1', tag: 'path', d: 'M366,142 L400,48 L434,142 Z' },
+            { id: 'ray_2', tag: 'path', d: 'M494,168 L586,114 L544,212 Z' },
+            { id: 'ray_3', tag: 'path', d: 'M558,266 L652,300 L558,334 Z' },
+            { id: 'ray_4', tag: 'path', d: 'M544,388 L586,486 L494,432 Z' },
+            { id: 'ray_5', tag: 'path', d: 'M434,458 L400,552 L366,458 Z' },
+            { id: 'ray_6', tag: 'path', d: 'M306,432 L214,486 L256,388 Z' },
+            { id: 'ray_7', tag: 'path', d: 'M242,334 L148,300 L242,266 Z' },
+            { id: 'ray_8', tag: 'path', d: 'M256,212 L214,114 L306,168 Z' },
+            { id: 'face', tag: 'circle', cx: 400, cy: 300, r: 144 },
+            { id: 'cheek_l', tag: 'circle', cx: 318, cy: 325, r: 22 },
+            { id: 'cheek_r', tag: 'circle', cx: 482, cy: 325, r: 22 },
+            { id: 'cloud_l', tag: 'path', d: 'M72,520 C40,520 26,488 48,468 C56,436 108,426 136,450 C170,434 218,458 208,494 C232,502 222,525 192,525 Z' },
+            { id: 'cloud_r', tag: 'path', d: 'M592,520 C560,520 546,488 568,468 C576,436 628,426 656,450 C690,434 738,458 728,494 C752,502 742,525 712,525 Z' },
+          ],
+          details: `
+            <circle cx="352" cy="276" r="14" fill="#2B2D42" stroke="none"/>
+            <circle cx="347" cy="271" r="5" fill="#FFFFFF" stroke="none"/>
+            <circle cx="448" cy="276" r="14" fill="#2B2D42" stroke="none"/>
+            <circle cx="443" cy="271" r="5" fill="#FFFFFF" stroke="none"/>
+            <path d="M356,336 Q400,378 444,336" />
+          `,
+        },
+        {
+          id: 'cake',
+          name: 'Bánh kem',
+          emoji: '🎂',
+          sampleBg: '#FFF8E1',
+          sampleFills: {
+            plate: '#1ABC9C',
+            tier_bot: '#FFD43B',
+            icing_bot: '#FF6B9D',
+            tier_top: '#FF6B9D',
+            icing_top: '#A55EEA',
+            candle_1: '#3798FF',
+            candle_2: '#2ED573',
+            candle_3: '#3798FF',
+            flame_1: '#FF8C1A',
+            flame_2: '#FF8C1A',
+            flame_3: '#FF8C1A',
+            berry: '#FF4757',
+          },
+          regions: [
+            { id: 'plate', tag: 'ellipse', cx: 400, cy: 525, rx: 245, ry: 42 },
+            { id: 'tier_bot', tag: 'rect', x: 196, y: 350, width: 408, height: 170, rx: 24 },
+            { id: 'icing_bot', tag: 'path', d: 'M196,368 C196,348 214,344 236,344 L564,344 C586,344 604,348 604,368 L604,404 C578,426 552,426 530,404 C508,426 482,426 460,404 C438,426 412,426 390,404 C368,426 342,426 320,404 C298,426 272,426 250,404 C228,426 208,422 196,404 Z' },
+            { id: 'tier_top', tag: 'rect', x: 258, y: 215, width: 284, height: 136, rx: 22 },
+            { id: 'icing_top', tag: 'path', d: 'M258,232 C258,214 274,210 294,210 L506,210 C526,210 542,214 542,232 L542,268 C516,290 492,290 470,268 C448,290 422,290 400,268 C378,290 352,290 330,268 C308,290 278,288 258,268 Z' },
+            { id: 'candle_1', tag: 'rect', x: 306, y: 125, width: 32, height: 88, rx: 10 },
+            { id: 'candle_2', tag: 'rect', x: 384, y: 108, width: 32, height: 105, rx: 10 },
+            { id: 'candle_3', tag: 'rect', x: 462, y: 125, width: 32, height: 88, rx: 10 },
+            { id: 'flame_1', tag: 'path', d: 'M322,64 C340,86 344,114 322,122 C300,114 304,86 322,64 Z' },
+            { id: 'flame_2', tag: 'path', d: 'M400,46 C418,68 422,96 400,104 C378,96 382,68 400,46 Z' },
+            { id: 'flame_3', tag: 'path', d: 'M478,64 C496,86 500,114 478,122 C456,114 460,86 478,64 Z' },
+            { id: 'berry', tag: 'circle', cx: 400, cy: 465, r: 28 },
+          ],
+          details: `
+            <circle cx="322" cy="465" r="10" fill="none"/>
+            <circle cx="478" cy="465" r="10" fill="none"/>
+            <circle cx="348" cy="312" r="8" fill="none"/>
+            <circle cx="452" cy="312" r="8" fill="none"/>
+          `,
+        },
+        {
+          id: 'elephant',
+          name: 'Voi con',
+          emoji: '🐘',
+          sampleBg: '#EBF8FF',
+          sampleFills: {
+            grass: '#2ED573',
+            sun: '#FFD43B',
+            splash: '#1ABC9C',
+            ear_l: '#3798FF',
+            ear_l_in: '#FF6B9D',
+            ear_r: '#3798FF',
+            ear_r_in: '#FF6B9D',
+            body: '#3798FF',
+            belly: '#1ABC9C',
+            head: '#3798FF',
+            trunk: '#3798FF',
+            hat: '#FF4757',
+          },
+          regions: [
+            { id: 'grass', tag: 'path', d: 'M0,488 Q400,455 800,488 L800,600 L0,600 Z' },
+            { id: 'sun', tag: 'circle', cx: 685, cy: 105, r: 50 },
+            { id: 'splash', tag: 'path', d: 'M146,192 C110,162 118,112 154,122 C164,86 218,86 226,124 C260,118 266,168 232,192 C214,204 166,204 146,192 Z' },
+            { id: 'ear_l', tag: 'ellipse', cx: 252, cy: 268, rx: 86, ry: 102 },
+            { id: 'ear_l_in', tag: 'ellipse', cx: 256, cy: 274, rx: 52, ry: 66 },
+            { id: 'ear_r', tag: 'ellipse', cx: 548, cy: 268, rx: 86, ry: 102 },
+            { id: 'ear_r_in', tag: 'ellipse', cx: 544, cy: 274, rx: 52, ry: 66 },
+            { id: 'body', tag: 'path', d: 'M286,496 C282,366 326,320 400,320 C474,320 518,366 514,496 L514,524 C514,540 452,540 452,524 L452,494 L348,494 L348,524 C348,540 286,540 286,524 Z' },
+            { id: 'belly', tag: 'ellipse', cx: 400, cy: 428, rx: 64, ry: 66 },
+            { id: 'head', tag: 'circle', cx: 400, cy: 245, r: 108 },
+            { id: 'trunk', tag: 'path', d: 'M368,266 C348,325 272,340 218,292 C192,268 188,225 212,216 C234,208 242,248 258,264 C282,286 322,272 342,248 Z' },
+            { id: 'hat', tag: 'path', d: 'M348,148 L400,66 L452,148 Z' },
+          ],
+          details: `
+            <circle cx="356" cy="226" r="12" fill="#2B2D42" stroke="none"/>
+            <circle cx="352" cy="222" r="4" fill="#FFFFFF" stroke="none"/>
+            <circle cx="444" cy="226" r="12" fill="#2B2D42" stroke="none"/>
+            <circle cx="440" cy="222" r="4" fill="#FFFFFF" stroke="none"/>
+            <path d="M685,35 L685,18 M685,175 L685,192 M615,105 L598,105 M755,105 L772,105" />
+          `,
+        },
+        {
+          id: 'unicorn',
+          name: 'Kỳ lân',
+          emoji: '🦄',
+          sampleBg: '#FFFDF2',
+          sampleFills: {
+            tail_1: '#FF6B9D',
+            tail_2: '#A55EEA',
+            mane_1: '#FF4757',
+            mane_2: '#FF8C1A',
+            mane_3: '#2ED573',
+            mane_4: '#3798FF',
+            horn: '#FFD43B',
+            ear: '#FF6B9D',
+            body: '#FF6B9D',
+            hoof_l: '#A55EEA',
+            hoof_r: '#A55EEA',
+            star: '#FFD43B',
+          },
+          regions: [
+            { id: 'tail_1', tag: 'path', d: 'M535,342 C628,312 682,368 654,435 C628,488 562,462 548,415 Z' },
+            { id: 'tail_2', tag: 'path', d: 'M556,374 C608,364 636,404 612,442 C590,468 556,442 548,408 Z' },
+            { id: 'mane_1', tag: 'path', d: 'M324,142 C386,118 442,158 432,208 C384,218 338,192 324,142 Z' },
+            { id: 'mane_2', tag: 'path', d: 'M356,192 C422,182 464,224 446,272 C398,274 362,246 356,192 Z' },
+            { id: 'mane_3', tag: 'path', d: 'M378,246 C444,242 478,284 456,332 C408,330 378,298 378,246 Z' },
+            { id: 'mane_4', tag: 'path', d: 'M242,158 C268,118 330,118 348,162 C312,186 266,186 242,158 Z' },
+            { id: 'horn', tag: 'path', d: 'M222,158 L168,58 L266,126 Z' },
+            { id: 'ear', tag: 'path', d: 'M296,136 L332,68 L354,144 Z' },
+            { id: 'body', tag: 'path', d: 'M174,242 C164,196 206,154 274,154 C334,154 374,196 368,262 L374,318 L516,318 C558,318 576,356 568,424 L568,505 L506,505 L506,435 L374,435 L374,505 L312,505 L312,356 C276,332 272,296 286,276 C228,286 184,274 174,242 Z' },
+            { id: 'hoof_l', tag: 'rect', x: 312, y: 495, width: 62, height: 38, rx: 10 },
+            { id: 'hoof_r', tag: 'rect', x: 506, y: 495, width: 62, height: 38, rx: 10 },
+            { id: 'star', tag: 'path', d: 'M655,105 L670,145 L712,148 L680,176 L690,218 L655,196 L620,218 L630,176 L598,148 L640,145 Z' },
+          ],
+          details: `
+            <circle cx="248" cy="212" r="11" fill="#2B2D42" stroke="none"/>
+            <circle cx="244" cy="208" r="4" fill="#FFFFFF" stroke="none"/>
+            <path d="M188,248 Q208,264 232,250" />
+          `,
+        },
+        {
+          id: 'ladybug',
+          name: 'Bọ rùa',
+          emoji: '🐞',
+          sampleBg: '#FFFDF2',
+          sampleFills: {
+            leaf: '#2ED573',
+            flower_p: '#FFD43B',
+            flower_c: '#FF8C1A',
+            head: '#2F3542',
+            wing_l: '#FF4757',
+            wing_r: '#FF4757',
+            spot_1: '#2F3542',
+            spot_2: '#2F3542',
+            spot_3: '#2F3542',
+            spot_4: '#2F3542',
+            spot_5: '#2F3542',
+            spot_6: '#2F3542',
+          },
+          regions: [
+            { id: 'leaf', tag: 'path', d: 'M72,340 C122,175 340,125 565,182 C665,208 725,270 738,348 C655,468 448,548 232,515 C128,498 62,430 72,340 Z' },
+            { id: 'flower_p', tag: 'circle', cx: 642, cy: 132, r: 58 },
+            { id: 'flower_c', tag: 'circle', cx: 642, cy: 132, r: 26 },
+            { id: 'head', tag: 'path', d: 'M304,218 C304,132 496,132 496,218 Z' },
+            { id: 'wing_l', tag: 'path', d: 'M400,214 C272,214 218,308 232,412 C245,498 322,532 400,524 Z' },
+            { id: 'wing_r', tag: 'path', d: 'M400,214 C528,214 582,308 568,412 C555,498 478,532 400,524 Z' },
+            { id: 'spot_1', tag: 'circle', cx: 318, cy: 292, r: 30 },
+            { id: 'spot_2', tag: 'circle', cx: 298, cy: 392, r: 32 },
+            { id: 'spot_3', tag: 'circle', cx: 348, cy: 468, r: 24 },
+            { id: 'spot_4', tag: 'circle', cx: 482, cy: 292, r: 30 },
+            { id: 'spot_5', tag: 'circle', cx: 502, cy: 392, r: 32 },
+            { id: 'spot_6', tag: 'circle', cx: 452, cy: 468, r: 24 },
+          ],
+          details: `
+            <path d="M352,148 Q332,96 306,92 M448,148 Q468,96 494,92" />
+            <circle cx="304" cy="92" r="10" fill="#2B2D42" stroke="none"/>
+            <circle cx="496" cy="92" r="10" fill="#2B2D42" stroke="none"/>
+            <circle cx="362" cy="186" r="10" fill="#FFFFFF" stroke="none"/>
+            <circle cx="438" cy="186" r="10" fill="#FFFFFF" stroke="none"/>
+            <circle cx="362" cy="186" r="5" fill="#2B2D42" stroke="none"/>
+            <circle cx="438" cy="186" r="5" fill="#2B2D42" stroke="none"/>
+          `,
+        },
+        {
+          id: 'apple',
+          name: 'Quả táo',
+          emoji: '🍎',
+          sampleBg: '#FFF8E1',
+          sampleFills: {
+            stem: '#A0643C',
+            leaf_l: '#2ED573',
+            leaf_r: '#2ED573',
+            apple: '#FF4757',
+            shine: '#FF6B9D',
+            worm_body: '#FF8C1A',
+            worm_head: '#FFD43B',
+            star_l: '#FFD43B',
+            star_r: '#3798FF',
+          },
+          regions: [
+            { id: 'stem', tag: 'path', d: 'M384,185 C384,122 406,82 432,72 L450,92 C430,104 416,136 416,185 Z' },
+            { id: 'leaf_l', tag: 'path', d: 'M388,152 C324,102 256,120 264,166 C272,204 342,192 388,166 Z' },
+            { id: 'leaf_r', tag: 'path', d: 'M424,144 C484,96 552,114 544,158 C536,196 468,184 424,158 Z' },
+            { id: 'apple', tag: 'path', d: 'M400,206 C332,162 204,196 206,338 C208,468 304,552 368,538 C386,534 394,524 400,524 C406,524 414,534 432,538 C496,552 592,468 594,338 C596,196 468,162 400,206 Z' },
+            { id: 'shine', tag: 'ellipse', cx: 288, cy: 296, rx: 30, ry: 58, transform: 'rotate(20 288 296)' },
+            { id: 'worm_body', tag: 'path', d: 'M518,376 C572,374 612,344 624,300 L666,312 C648,382 590,420 518,418 Z' },
+            { id: 'worm_head', tag: 'circle', cx: 646, cy: 286, r: 44 },
+            { id: 'star_l', tag: 'path', d: 'M122,175 L136,210 L174,213 L145,238 L154,274 L122,254 L90,274 L99,238 L70,213 L108,210 Z' },
+            { id: 'star_r', tag: 'path', d: 'M684,435 L696,466 L730,468 L704,490 L712,522 L684,504 L656,522 L664,490 L638,468 L672,466 Z' },
+          ],
+          details: `
+            <circle cx="352" cy="368" r="12" fill="#2B2D42" stroke="none"/>
+            <circle cx="348" cy="364" r="4" fill="#FFFFFF" stroke="none"/>
+            <circle cx="448" cy="368" r="12" fill="#2B2D42" stroke="none"/>
+            <circle cx="444" cy="364" r="4" fill="#FFFFFF" stroke="none"/>
+            <path d="M362,412 Q400,446 438,412" />
+            <circle cx="634" cy="276" r="6" fill="#2B2D42" stroke="none"/>
+            <circle cx="660" cy="276" r="6" fill="#2B2D42" stroke="none"/>
+            <path d="M634,298 Q647,310 660,298" />
+          `,
+        },
+        {
+          id: 'bus',
+          name: 'Xe buýt',
+          emoji: '🚌',
+          requireBg: true,
+          sampleBg: '#3798FF',
+          sampleFills: {
+            road: '#2F3542',
+            sun: '#FFD43B',
+            siren: '#FF4757',
+            body: '#FFD43B',
+            stripe: '#FF8C1A',
+            win_1: '#1ABC9C',
+            win_2: '#1ABC9C',
+            win_3: '#1ABC9C',
+            tire_l: '#2F3542',
+            hub_l: '#FFD43B',
+            tire_r: '#2F3542',
+            hub_r: '#FFD43B',
+          },
+          regions: [
+            { id: 'road', tag: 'rect', x: 0, y: 472, width: 800, height: 128 },
+            { id: 'sun', tag: 'circle', cx: 688, cy: 102, r: 48 },
+            { id: 'siren', tag: 'rect', x: 356, y: 158, width: 88, height: 34, rx: 14 },
+            { id: 'body', tag: 'rect', x: 112, y: 186, width: 576, height: 288, rx: 38 },
+            { id: 'stripe', tag: 'rect', x: 112, y: 348, width: 576, height: 48, rx: 0 },
+            { id: 'win_1', tag: 'rect', x: 152, y: 224, width: 144, height: 102, rx: 16 },
+            { id: 'win_2', tag: 'rect', x: 328, y: 224, width: 144, height: 102, rx: 16 },
+            { id: 'win_3', tag: 'rect', x: 504, y: 224, width: 144, height: 102, rx: 16 },
+            { id: 'tire_l', tag: 'circle', cx: 248, cy: 472, r: 62 },
+            { id: 'hub_l', tag: 'circle', cx: 248, cy: 472, r: 28 },
+            { id: 'tire_r', tag: 'circle', cx: 552, cy: 472, r: 62 },
+            { id: 'hub_r', tag: 'circle', cx: 552, cy: 472, r: 28 },
+          ],
+          details: `
+            <path d="M40,536 L120,536 M200,536 L280,536 M360,536 L440,536 M520,536 L600,536 M680,536 L760,536" />
+            <path d="M688,36 L688,18 M688,168 L688,186 M622,102 L604,102 M754,102 L772,102" />
+          `,
+        },
+        {
+          id: 'octopus',
+          name: 'Bạch tuộc',
+          emoji: '🐙',
+          requireBg: true,
+          sampleBg: '#1ABC9C',
+          sampleFills: {
+            sand: '#FFD43B',
+            leg_1: '#FF6B9D',
+            leg_2: '#A55EEA',
+            leg_3: '#FF6B9D',
+            leg_4: '#A55EEA',
+            leg_5: '#FF6B9D',
+            leg_6: '#A55EEA',
+            head: '#A55EEA',
+            starfish: '#FF8C1A',
+            shell: '#FF4757',
+            bub_1: '#FFFFFF',
+            bub_2: '#FFFFFF',
+          },
+          regions: [
+            { id: 'sand', tag: 'path', d: 'M0,502 Q210,468 420,502 T800,496 L800,600 L0,600 Z' },
+            { id: 'leg_1', tag: 'path', d: 'M298,334 C205,342 152,412 184,462 C204,492 246,472 238,442 C228,412 262,382 324,376 Z' },
+            { id: 'leg_2', tag: 'path', d: 'M338,358 C268,408 242,482 284,514 C312,534 342,504 328,478 C316,454 342,414 374,386 Z' },
+            { id: 'leg_3', tag: 'path', d: 'M378,366 C356,435 352,508 386,522 C416,534 426,488 412,462 C400,438 408,402 414,368 Z' },
+            { id: 'leg_4', tag: 'path', d: 'M424,366 C454,428 486,498 456,520 C428,540 404,498 422,472 C436,450 416,408 400,372 Z' },
+            { id: 'leg_5', tag: 'path', d: 'M462,358 C532,408 558,482 516,514 C488,534 458,504 472,478 C484,454 458,414 426,386 Z' },
+            { id: 'leg_6', tag: 'path', d: 'M502,334 C595,342 648,412 616,462 C596,492 554,472 562,442 C572,412 538,382 476,376 Z' },
+            { id: 'head', tag: 'path', d: 'M256,244 C256,126 322,76 400,76 C478,76 544,126 544,244 C544,328 486,376 400,376 C314,376 256,328 256,244 Z' },
+            { id: 'starfish', tag: 'path', d: 'M122,468 L138,504 L176,508 L148,534 L156,572 L122,552 L88,572 L96,534 L68,508 L106,504 Z' },
+            { id: 'shell', tag: 'path', d: 'M638,554 C612,504 648,468 688,468 C728,468 764,504 738,554 Z' },
+            { id: 'bub_1', tag: 'circle', cx: 148, cy: 175, r: 26 },
+            { id: 'bub_2', tag: 'circle', cx: 656, cy: 142, r: 30 },
+          ],
+          details: `
+            <circle cx="348" cy="238" r="24" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6"/>
+            <circle cx="352" cy="238" r="11" fill="#2B2D42" stroke="none"/>
+            <circle cx="452" cy="238" r="24" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6"/>
+            <circle cx="448" cy="238" r="11" fill="#2B2D42" stroke="none"/>
+            <path d="M368,296 Q400,326 432,296" />
+          `,
+        },
+        {
+          id: 'castle',
+          name: 'Lâu đài',
+          emoji: '🏰',
+          requireBg: true,
+          sampleBg: '#3798FF',
+          sampleFills: {
+            hill: '#2ED573',
+            tower_l: '#FFD43B',
+            tower_r: '#FFD43B',
+            wall: '#FFD43B',
+            tower_c: '#FFD43B',
+            roof_l: '#FF6B9D',
+            roof_r: '#FF6B9D',
+            roof_c: '#A55EEA',
+            flag_l: '#FF4757',
+            flag_r: '#FF4757',
+            flag_c: '#FF4757',
+            gate: '#A0643C',
+            win_c: '#1ABC9C',
+          },
+          regions: [
+            { id: 'hill', tag: 'path', d: 'M0,492 Q400,450 800,492 L800,600 L0,600 Z' },
+            { id: 'tower_l', tag: 'rect', x: 158, y: 244, width: 124, height: 266, rx: 10 },
+            { id: 'tower_r', tag: 'rect', x: 518, y: 244, width: 124, height: 266, rx: 10 },
+            { id: 'wall', tag: 'rect', x: 268, y: 306, width: 264, height: 204, rx: 8 },
+            { id: 'tower_c', tag: 'rect', x: 332, y: 186, width: 136, height: 138, rx: 10 },
+            { id: 'roof_l', tag: 'path', d: 'M140,252 L220,126 L300,252 Z' },
+            { id: 'roof_r', tag: 'path', d: 'M500,252 L580,126 L660,252 Z' },
+            { id: 'roof_c', tag: 'path', d: 'M312,194 L400,68 L488,194 Z' },
+            { id: 'flag_l', tag: 'path', d: 'M220,76 L286,98 L220,120 Z' },
+            { id: 'flag_r', tag: 'path', d: 'M580,76 L646,98 L580,120 Z' },
+            { id: 'flag_c', tag: 'path', d: 'M400,22 L468,44 L400,66 Z' },
+            { id: 'gate', tag: 'path', d: 'M342,510 L342,402 C342,358 458,358 458,402 L458,510 Z' },
+            { id: 'win_c', tag: 'circle', cx: 400, cy: 256, r: 30 },
+          ],
+          details: `
+            <path d="M400,368 L400,510" />
+            <rect x="202" y="318" width="36" height="54" rx="18" fill="#2B2D42" stroke="none"/>
+            <rect x="562" y="318" width="36" height="54" rx="18" fill="#2B2D42" stroke="none"/>
+          `,
+        },
+        {
+          id: 'balloon',
+          name: 'Khinh khí cầu',
+          emoji: '🎈',
+          requireBg: true,
+          sampleBg: '#3798FF',
+          sampleFills: {
+            sun: '#FFD43B',
+            cloud_l: '#FFFFFF',
+            cloud_r: '#FFFFFF',
+            stripe_1: '#FF4757',
+            stripe_2: '#FF8C1A',
+            stripe_3: '#FFD43B',
+            stripe_4: '#2ED573',
+            stripe_5: '#A55EEA',
+            collar: '#FF6B9D',
+            basket: '#A0643C',
+          },
+          regions: [
+            { id: 'sun', tag: 'circle', cx: 112, cy: 108, r: 50 },
+            { id: 'cloud_l', tag: 'path', d: 'M72,492 C40,492 26,462 48,442 C56,410 108,400 136,424 C170,408 218,432 208,468 C232,476 222,498 192,498 Z' },
+            { id: 'cloud_r', tag: 'path', d: 'M592,202 C560,202 546,172 568,152 C576,120 628,110 656,134 C690,118 738,142 728,178 C752,186 742,208 712,208 Z' },
+            { id: 'stripe_1', tag: 'path', d: 'M400,56 C272,56 218,148 232,248 C246,326 302,380 342,412 L360,412 C326,348 298,278 298,210 C298,132 344,74 400,56 Z' },
+            { id: 'stripe_2', tag: 'path', d: 'M400,56 C344,74 298,132 298,210 C298,278 326,348 360,412 L384,412 C368,342 358,272 358,210 C358,132 376,74 400,56 Z' },
+            { id: 'stripe_3', tag: 'path', d: 'M400,56 C376,74 358,132 358,210 C358,272 368,342 384,412 L416,412 C432,342 442,272 442,210 C442,132 424,74 400,56 Z' },
+            { id: 'stripe_4', tag: 'path', d: 'M400,56 C424,74 442,132 442,210 C442,272 432,342 416,412 L440,412 C474,348 502,278 502,210 C502,132 456,74 400,56 Z' },
+            { id: 'stripe_5', tag: 'path', d: 'M400,56 C456,74 502,132 502,210 C502,278 474,348 440,412 L458,412 C498,380 554,326 568,248 C582,148 528,56 400,56 Z' },
+            { id: 'collar', tag: 'rect', x: 336, y: 404, width: 128, height: 30, rx: 12 },
+            { id: 'basket', tag: 'path', d: 'M344,478 L456,478 L442,554 L358,554 Z' },
+          ],
+          details: `
+            <path d="M362,434 L356,478 M438,434 L444,478" />
+            <path d="M112,38 L112,20 M112,178 L112,196 M42,108 L24,108 M182,108 L200,108" />
+          `,
+        },
       ];
 
       /* ========================
@@ -1983,6 +2386,7 @@
         regionFills: {}, // { regionId: '#hex' }
         bgColor: '#FFFFFF',
         undoStack: [], // Array<{ bgColor, regionFills, imageData }>
+        savedArtworks: {}, // In-memory session cache per picture (resets on reload)
         halfwayTemplates: new Set(),
         celebratedTemplates: new Set(),
         rainbowHue: 0,
@@ -2263,6 +2667,40 @@
         celebrator.hide();
         sound.stopSpeech();
         ctx.clearRect(0, 0, 800, 600);
+        renderTemplateLayers();
+      }
+
+      function getCurrentArtworkKey() {
+        return state.mode === 'color' ? `color:${state.templateId}` : 'draw';
+      }
+
+      function saveCurrentArtworkState() {
+        const key = getCurrentArtworkKey();
+        state.savedArtworks[key] = {
+          bgColor: state.bgColor,
+          regionFills: { ...state.regionFills },
+          imageData: ctx.getImageData(0, 0, el.canvas.width, el.canvas.height),
+          undoStack: state.undoStack.slice(),
+        };
+      }
+
+      function loadCurrentArtworkState() {
+        celebrator.hide();
+        sound.stopSpeech();
+        const key = getCurrentArtworkKey();
+        const saved = state.savedArtworks[key];
+        if (saved) {
+          state.bgColor = saved.bgColor;
+          state.regionFills = { ...saved.regionFills };
+          state.undoStack = saved.undoStack.slice();
+          ctx.putImageData(saved.imageData, 0, 0);
+        } else {
+          state.bgColor = '#FFFFFF';
+          state.regionFills = {};
+          state.undoStack = [];
+          ctx.clearRect(0, 0, 800, 600);
+        }
+        el.btnUndo.disabled = state.undoStack.length === 0;
         renderTemplateLayers();
       }
 
@@ -2707,10 +3145,9 @@
           btn.addEventListener('click', () => {
             if (state.templateId === tpl.id) return;
             sound.playPop(idx);
+            saveCurrentArtworkState();
             state.templateId = tpl.id;
-            state.undoStack = [];
-            el.btnUndo.disabled = true;
-            resetArtwork(false);
+            loadCurrentArtworkState();
             updateTemplateActiveState();
           });
           btn.dataset.templateId = tpl.id;
@@ -2788,6 +3225,7 @@
       function setMode(mode) {
         if (state.mode === mode) return;
         sound.playPop(2);
+        saveCurrentArtworkState();
         state.mode = mode;
         el.modeColor.classList.toggle('active', mode === 'color');
         el.modeColor.setAttribute('aria-selected', String(mode === 'color'));
@@ -2798,9 +3236,7 @@
         // Pick the most natural default tool for each mode
         setTool(mode === 'color' ? 'bucket' : 'brush');
 
-        state.undoStack = [];
-        el.btnUndo.disabled = true;
-        resetArtwork(false);
+        loadCurrentArtworkState();
         requestAnimationFrame(fitPaperBox);
       }
 
