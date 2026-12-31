@@ -1519,6 +1519,7 @@
           id: 'car',
           name: 'Ô tô',
           emoji: '🚗',
+          requireBg: true,
           sampleBg: '#3798FF',
           sampleFills: {
             road: '#2F3542',
@@ -1558,6 +1559,7 @@
           id: 'house',
           name: 'Ngôi nhà',
           emoji: '🏠',
+          requireBg: true,
           sampleBg: '#3798FF',
           sampleFills: {
             grass: '#2ED573',
@@ -1593,6 +1595,7 @@
           id: 'dino',
           name: 'Khủng long',
           emoji: '🦕',
+          requireBg: true,
           sampleBg: '#3798FF',
           sampleFills: {
             ground: '#A0643C',
@@ -1631,6 +1634,7 @@
           id: 'fish',
           name: 'Cá vui vẻ',
           emoji: '🐟',
+          requireBg: true,
           sampleBg: '#3798FF',
           sampleFills: {
             sand: '#FFD43B',
@@ -1709,6 +1713,7 @@
           id: 'rocket',
           name: 'Tên lửa',
           emoji: '🚀',
+          requireBg: true,
           sampleBg: '#5352ED',
           sampleFills: {
             planet: '#FF8C1A',
@@ -1931,11 +1936,19 @@
         updateProgress();
       }
 
-      function getFilledRegionCount() {
+      function getProgressCounts() {
         const tpl = getCurrentTemplate();
-        return tpl.regions.filter(
-          (r) => state.regionFills[r.id] && state.regionFills[r.id].toUpperCase() !== '#FFFFFF'
-        ).length;
+        const regionFilled = tpl.regions.filter((r) => Boolean(state.regionFills[r.id])).length;
+        const needsBg = Boolean(tpl.requireBg);
+        const bgFilled = needsBg && state.bgColor && state.bgColor.toUpperCase() !== '#FFFFFF' ? 1 : 0;
+        return {
+          filled: regionFilled + bgFilled,
+          total: tpl.regions.length + (needsBg ? 1 : 0),
+        };
+      }
+
+      function getFilledRegionCount() {
+        return getProgressCounts().filled;
       }
 
       function updateProgress() {
@@ -1945,24 +1958,11 @@
         }
         el.progressPill.classList.remove('hidden');
         const tpl = getCurrentTemplate();
-        const total = tpl.regions.length;
-        const filled = getFilledRegionCount();
+        const { filled, total } = getProgressCounts();
         el.progressText.textContent = `${filled} / ${total}`;
 
-        const halfTarget = Math.ceil(total / 2);
-        if (filled >= halfTarget && filled < total && !state.halfwayTemplates.has(tpl.id)) {
-          state.halfwayTemplates.add(tpl.id);
-          sound.playHalfway();
-          celebrator.show({
-            emoji: '🎉',
-            title: 'Giỏi quá Mango!',
-            subtitle: 'Con tô được một nửa bức tranh rồi! Cố lên nhé!',
-            count: 130,
-            durationMs: 3600,
-          });
-        } else if (filled === total && total > 0 && !state.celebratedTemplates.has(tpl.id)) {
+        if (filled === total && total > 0 && !state.celebratedTemplates.has(tpl.id)) {
           state.celebratedTemplates.add(tpl.id);
-          state.halfwayTemplates.add(tpl.id);
           sound.playComplete();
           celebrator.show({
             emoji: '🏆',
@@ -2257,8 +2257,9 @@
           state.bgColor = state.color;
           const bgNode = el.fillSvg.querySelector('[data-region="__bg__"]');
           if (bgNode) bgNode.setAttribute('fill', state.bgColor);
-          sound.playFill(2);
+          sound.playFill(getFilledRegionCount());
           spawnSparkles(e.clientX, e.clientY);
+          updateProgress();
           return;
         }
 
@@ -2333,8 +2334,13 @@
         // If eraser tapped a filled region in coloring mode, allow wiping that region too if tapped cleanly
         if (state.tool === 'eraser' && state.mode === 'color') {
           const regionId = hitTestRegion(e.clientX, e.clientY);
-          if (regionId && regionId !== '__bg__' && state.regionFills[regionId]) {
-            state.regionFills[regionId] = '#FFFFFF';
+          if (regionId === '__bg__' && state.bgColor.toUpperCase() !== '#FFFFFF') {
+            state.bgColor = '#FFFFFF';
+            const bgNode = el.fillSvg.querySelector('[data-region="__bg__"]');
+            if (bgNode) bgNode.setAttribute('fill', '#FFFFFF');
+            updateProgress();
+          } else if (regionId && regionId !== '__bg__' && state.regionFills[regionId]) {
+            delete state.regionFills[regionId];
             const targetNode = el.fillSvg.querySelector(`[data-region="${regionId}"]`);
             if (targetNode) targetNode.setAttribute('fill', '#FFFFFF');
             updateProgress();
