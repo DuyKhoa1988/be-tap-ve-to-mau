@@ -489,6 +489,18 @@
       display: none;
     }
 
+    .progress-pill.star-pop {
+      animation: star-pill-pop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: #FFF9DB;
+      border-color: #FF9F1C;
+    }
+
+    @keyframes star-pill-pop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+
     /* Bottom Palette / Sticker Dock */
     .bottom-dock {
       background: var(--bg-panel);
@@ -1936,22 +1948,51 @@
         updateProgress();
       }
 
+      function isTargetRegion(tpl, regionId) {
+        if (regionId === '__bg__') return Boolean(tpl.requireBg && tpl.sampleBg);
+        const expected = tpl.sampleFills && tpl.sampleFills[regionId];
+        return Boolean(expected && expected.toUpperCase() !== '#FFFFFF');
+      }
+
+      function isRegionMatchingSample(tpl, regionId) {
+        if (regionId === '__bg__') {
+          if (!tpl.requireBg || !tpl.sampleBg) return false;
+          return (state.bgColor || '').toUpperCase() === tpl.sampleBg.toUpperCase();
+        }
+        const expected = tpl.sampleFills && tpl.sampleFills[regionId];
+        if (!expected || expected.toUpperCase() === '#FFFFFF') return false;
+        const actual = state.regionFills[regionId];
+        return Boolean(actual && actual.toUpperCase() === expected.toUpperCase());
+      }
+
       function getProgressCounts() {
         const tpl = getCurrentTemplate();
-        const regionFilled = tpl.regions.filter((r) => Boolean(state.regionFills[r.id])).length;
-        const needsBg = Boolean(tpl.requireBg);
-        const bgFilled = needsBg && state.bgColor && state.bgColor.toUpperCase() !== '#FFFFFF' ? 1 : 0;
-        return {
-          filled: regionFilled + bgFilled,
-          total: tpl.regions.length + (needsBg ? 1 : 0),
-        };
+        let total = 0;
+        let filled = 0;
+        tpl.regions.forEach((r) => {
+          if (isTargetRegion(tpl, r.id)) {
+            total += 1;
+            if (isRegionMatchingSample(tpl, r.id)) filled += 1;
+          }
+        });
+        if (isTargetRegion(tpl, '__bg__')) {
+          total += 1;
+          if (isRegionMatchingSample(tpl, '__bg__')) filled += 1;
+        }
+        return { filled, total };
       }
 
       function getFilledRegionCount() {
         return getProgressCounts().filled;
       }
 
-      function updateProgress() {
+      function pulseStarBadge() {
+        el.progressPill.classList.remove('star-pop');
+        void el.progressPill.offsetWidth;
+        el.progressPill.classList.add('star-pop');
+      }
+
+      function updateProgress(earnedStar = false) {
         if (state.mode !== 'color') {
           el.progressPill.classList.add('hidden');
           return;
@@ -1961,13 +2002,17 @@
         const { filled, total } = getProgressCounts();
         el.progressText.textContent = `${filled} / ${total}`;
 
+        if (earnedStar) {
+          pulseStarBadge();
+        }
+
         if (filled === total && total > 0 && !state.celebratedTemplates.has(tpl.id)) {
           state.celebratedTemplates.add(tpl.id);
           sound.playComplete();
           celebrator.show({
             emoji: '🏆',
             title: 'Đỉnh quá Mango!',
-            subtitle: 'Con đã tô xong bức tranh thật đẹp! Chọn tranh mới nhé!',
+            subtitle: 'Đủ sao rồi! Con đã tô đúng màu thật đẹp! Chọn tranh mới nhé!',
             count: 260,
             durationMs: 5500,
           });
@@ -2257,9 +2302,15 @@
           state.bgColor = state.color;
           const bgNode = el.fillSvg.querySelector('[data-region="__bg__"]');
           if (bgNode) bgNode.setAttribute('fill', state.bgColor);
-          sound.playFill(getFilledRegionCount());
-          spawnSparkles(e.clientX, e.clientY);
-          updateProgress();
+          const tpl = getCurrentTemplate();
+          const matched = state.mode === 'color' && isRegionMatchingSample(tpl, '__bg__');
+          if (matched) {
+            sound.playFill(getFilledRegionCount());
+            spawnSparkles(e.clientX, e.clientY);
+          } else {
+            sound.playPop(0);
+          }
+          updateProgress(matched);
           return;
         }
 
@@ -2269,9 +2320,15 @@
           state.regionFills[regionId] = state.color;
           const targetNode = el.fillSvg.querySelector(`[data-region="${regionId}"]`);
           if (targetNode) targetNode.setAttribute('fill', state.color);
-          sound.playFill(getFilledRegionCount());
-          spawnSparkles(e.clientX, e.clientY);
-          updateProgress();
+          const tpl = getCurrentTemplate();
+          const matched = isRegionMatchingSample(tpl, regionId);
+          if (matched) {
+            sound.playFill(getFilledRegionCount());
+            spawnSparkles(e.clientX, e.clientY);
+          } else {
+            sound.playPop(0);
+          }
+          updateProgress(matched);
         }
       }
 
